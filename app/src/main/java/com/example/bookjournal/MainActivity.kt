@@ -20,8 +20,8 @@ import androidx.compose.runtime.setValue
 import androidx.compose.ui.Modifier
 import androidx.compose.ui.tooling.preview.Preview
 import androidx.navigation.compose.rememberNavController
-import com.example.bookjournal.ui.screens.AppNavHost
-import com.example.bookjournal.ui.screens.Destination
+import com.example.bookjournal.ui.navegation.AppNavHost
+import com.example.bookjournal.ui.navegation.Destination
 import com.example.bookjournal.ui.theme.BookJournalTheme
 
 class MainActivity : ComponentActivity() {
@@ -31,32 +31,41 @@ class MainActivity : ComponentActivity() {
         setContent {
             BookJournalTheme {
                 val navController = rememberNavController()
-                val startDestination = Destination.SONGS
+                val startDestination = Destination.BUSQUEDA
                 var selectedDestination by rememberSaveable { mutableIntStateOf(startDestination.ordinal) }
 
                 Scaffold(
                     bottomBar = {
                         NavigationBar(windowInsets = NavigationBarDefaults.windowInsets) {
-                            Destination.entries.forEachIndexed { index, destination ->
-                                NavigationBarItem(
-                                    selected = selectedDestination == index,
-                                    onClick = {
-                                        navController.navigate(route = destination.route)
-                                        selectedDestination = index
-                                    },
-                                    icon = {
-                                        Icon(
-                                            destination.icon,
-                                            contentDescription = destination.contentDescription
-                                        )
-                                    },
-                                    label = { Text(destination.label) }
-                                )
+                            Destination.entries.filter { entry ->
+                                entry == Destination.BIBLIOTECA
+                                        || entry == Destination.BUSQUEDA
+                                        || entry == Destination.PERFIL
                             }
+                                .forEachIndexed { index, destination ->
+                                    NavigationBarItem(
+                                        selected = selectedDestination == index,
+                                        onClick = {
+                                            navController.navigate(route = destination.route)
+                                            selectedDestination = index
+                                        },
+                                        icon = {
+                                            Icon(
+                                                destination.icon,
+                                                contentDescription = destination.contentDescription
+                                            )
+                                        },
+                                        label = { Text(destination.label) }
+                                    )
+                                }
                         }
                     }
                 ) { contentPadding ->
-                    AppNavHost(navController, startDestination, modifier = Modifier.padding(contentPadding))
+                    AppNavHost(
+                        navController,
+                        startDestination,
+                        modifier = Modifier.padding(contentPadding)
+                    )
                 }
             }
         }
