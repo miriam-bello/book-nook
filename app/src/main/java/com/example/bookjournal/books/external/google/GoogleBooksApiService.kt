@@ -20,7 +20,10 @@ private val retrofit = Retrofit.Builder()
 // Define la interfaz con los endpoints de la API
 interface GoogleBooksApiService {
     @GET("volumes")
-    suspend fun searchBooks(@Query("q") query: String): BooksApiResponse
+    suspend fun searchBooks(
+        @Query("q") query: String,
+        @Query("orderBy") orderBy: String
+    ): BooksApiResponse
 }
 
 // Objeto singleton para acceder al servicio de la API

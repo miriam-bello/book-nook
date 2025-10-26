@@ -11,9 +11,11 @@ import androidx.compose.runtime.getValue
 import androidx.compose.runtime.setValue
 import androidx.compose.ui.Alignment
 import androidx.compose.ui.Modifier
+import androidx.compose.ui.layout.ContentScale
 import androidx.compose.ui.unit.dp
 import androidx.lifecycle.viewmodel.compose.viewModel
 import androidx.navigation.NavHostController
+import coil.compose.AsyncImage
 import com.example.bookjournal.books.external.google.BookItem
 import com.example.bookjournal.books.external.google.BusquedaViewModel
 
@@ -26,6 +28,13 @@ fun PantallaBusqueda(
     var searchText by remember { mutableStateOf("") }
     val bookList = busquedaViewModel.bookList
     val isLoading = busquedaViewModel.isLoading
+
+    LaunchedEffect(Unit) {
+        if (bookList.isEmpty()) {
+            // Llama a la nueva función del ViewModel para obtener novedades "destacadas"
+            busquedaViewModel.loadNewReleases()
+        }
+    }
 
     Column(
         modifier = Modifier
@@ -43,7 +52,7 @@ fun PantallaBusqueda(
             modifier = Modifier.fillMaxWidth()
         )
 
-        Spacer(modifier = Modifier.height(16.dp))
+        Spacer(modifier = Modifier.height(8.dp))
 
         if (isLoading) {
             // Muestra un indicador de carga mientras se buscan los libros
@@ -73,13 +82,22 @@ fun LibroItem(libro: BookItem, onClick: () -> Unit) {
         elevation = CardDefaults.cardElevation(defaultElevation = 2.dp)
     ) {
         Row(
-            modifier = Modifier.padding(8.dp),
+            modifier = Modifier.padding(5.dp),
             verticalAlignment = Alignment.CenterVertically
         ) {
             // Aquí podrías mostrar la imagen del libro usando una librería como Coil
             // AsyncImage(model = libro.volumeInfo.imageLinks?.thumbnail, contentDescription = null)
+            AsyncImage(
+                // La URL de la imagen. La API a veces devuelve HTTP, así que lo reemplazamos por HTTPS.
+                model = libro.volumeInfo.imageLinks?.thumbnail?.replace("http://", "https://"),
+                contentDescription = "Portada del libro ${libro.volumeInfo.title}",
+                modifier = Modifier
+                    .size(width = 70.dp, height = 100.dp) // Dale un tamaño fijo a la imagen
+                    .padding(end = 16.dp), // Añade espacio entre la imagen y el texto
+                contentScale = ContentScale.Crop // Escala la imagen para que llene el espacio sin deformarse
+            )
 
-            Column(modifier = Modifier.padding(start = 8.dp)) {
+            Column() {
                 Text(
                     text = libro.volumeInfo.title,
                     style = MaterialTheme.typography.titleMedium
