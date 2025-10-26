@@ -1,16 +1,17 @@
-// En: F:/Proyecto/Proyecto/app/src/main/java/com/example/bookjournal/ui/screens/Busqueda.kt
-
 package com.example.bookjournal.ui.screens
 
+import android.R.attr.padding
 import androidx.compose.foundation.layout.*
 import androidx.compose.foundation.lazy.LazyColumn
 import androidx.compose.foundation.lazy.items
+import androidx.compose.foundation.shape.RoundedCornerShape
 import androidx.compose.material3.*
 import androidx.compose.runtime.*
 import androidx.compose.runtime.getValue
 import androidx.compose.runtime.setValue
 import androidx.compose.ui.Alignment
 import androidx.compose.ui.Modifier
+import androidx.compose.ui.draw.clip
 import androidx.compose.ui.layout.ContentScale
 import androidx.compose.ui.unit.dp
 import androidx.lifecycle.viewmodel.compose.viewModel
@@ -64,8 +65,7 @@ fun PantallaBusqueda(
             LazyColumn(verticalArrangement = Arrangement.spacedBy(8.dp)) {
                 items(bookList) { libro ->
                     LibroItem(libro = libro, onClick = {
-                        // Aquí puedes navegar a la pantalla de detalles pasando el ID del libro
-                        // navController.navigate("Detalles/${libro.id}")
+                        navController.navigate("Detalles")
                         println("Libro seleccionado: ${libro.volumeInfo.title}")
                     })
                 }
@@ -79,7 +79,8 @@ fun LibroItem(libro: BookItem, onClick: () -> Unit) {
     Card(
         modifier = Modifier.fillMaxWidth(),
         onClick = onClick,
-        elevation = CardDefaults.cardElevation(defaultElevation = 2.dp)
+        elevation = CardDefaults.cardElevation(defaultElevation = 2.dp),
+
     ) {
         Row(
             modifier = Modifier.padding(5.dp),
@@ -92,20 +93,24 @@ fun LibroItem(libro: BookItem, onClick: () -> Unit) {
                 model = libro.volumeInfo.imageLinks?.thumbnail?.replace("http://", "https://"),
                 contentDescription = "Portada del libro ${libro.volumeInfo.title}",
                 modifier = Modifier
-                    .size(width = 70.dp, height = 100.dp) // Dale un tamaño fijo a la imagen
-                    .padding(end = 16.dp), // Añade espacio entre la imagen y el texto
-                contentScale = ContentScale.Crop // Escala la imagen para que llene el espacio sin deformarse
+                    // Dale un tamaño fijo a la imagen
+                    .size(width = 100.dp, height =100.dp)
+                    .clip(RoundedCornerShape(8.dp)),
+                // Escala la imagen para que llene el espacio sin deformarse
+                contentScale = ContentScale.Crop
             )
 
             Column() {
                 Text(
                     text = libro.volumeInfo.title,
-                    style = MaterialTheme.typography.titleMedium
+                    style = MaterialTheme.typography.titleMedium,
+                    modifier = Modifier.padding(start = 10.dp),
                 )
                 libro.volumeInfo.authors?.let { authors ->
                     Text(
                         text = authors.joinToString(", "),
-                        style = MaterialTheme.typography.bodyMedium
+                        style = MaterialTheme.typography.bodyMedium,
+                        modifier = Modifier.padding(start = 10.dp),
                     )
                 }
             }

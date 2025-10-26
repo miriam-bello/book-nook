@@ -1,8 +1,5 @@
 package com.example.bookjournal.books.external.google
 
-// En: app/src/main/java/com/example/bookjournal/network/GoogleBooksApiService.kt
-
-
 import retrofit2.Retrofit
 import retrofit2.converter.gson.GsonConverterFactory
 import retrofit2.http.GET

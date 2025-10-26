@@ -23,7 +23,7 @@ class BusquedaViewModel : ViewModel() {
     var isLoading: Boolean by mutableStateOf(false)
         private set
 
-    private val _searchText = MutableStateFlow(SearchData("","relevance"))
+    private val _searchText = MutableStateFlow(SearchData("libro", "newest"))
     val searchText = _searchText.asStateFlow()
 
     init {
@@ -31,9 +31,6 @@ class BusquedaViewModel : ViewModel() {
         _searchText
             // Espera 500ms después de la última letra escrita
             .debounce(500)
-            .map { query ->
-                return@map SearchData("a", "newest")
-            }
             // Evita buscar lo mismo dos veces
             .distinctUntilChanged()
             .flatMapLatest { query ->
@@ -52,30 +49,9 @@ class BusquedaViewModel : ViewModel() {
             .launchIn(viewModelScope)
     }
 
-
-//    fun searchBooks(query: String) {
-//        if (query.isNotBlank()) {
-//            viewModelScope.launch {
-//                isLoading = true
-//                try {
-//                    val result = BooksApi.retrofitService.searchBooks(query)
-//                    bookList = result.items ?: emptyList()
-//                } catch (e: Exception) {
-//                    // Maneja el error (p.ej., mostrar un mensaje en la UI)
-//                    println("Error al buscar libros: ${e.message}")
-//                    bookList = emptyList()
-//                } finally {
-//                    isLoading = false
-//                }
-//            }
-//        } else {
-//            bookList = emptyList()
-//        }
-//    }
-
     fun loadNewReleases() {
         // Hacemos una búsqueda amplia ("libros") y la ordenamos por los más nuevos
-        _searchText.value = SearchData("libros", "year")
+        _searchText.value = SearchData("libros", "newest")
     }
 
     fun onSearchTextChanged(query: String) {
@@ -83,10 +59,10 @@ class BusquedaViewModel : ViewModel() {
             // La búsqueda del usuario mantiene el orden por relevancia
             _searchText.value = SearchData(query, "relevance")
         } else {
-            bookList = emptyList()
+            _searchText.value = SearchData("libro", "newest")
         }
     }
 
-    data class SearchData(val searchText:String, val orderBy:String)
+    data class SearchData(val searchText: String, val orderBy: String)
 
 }
