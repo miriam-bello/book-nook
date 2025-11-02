@@ -2,16 +2,18 @@ package com.example.bookjournal.ui.navegation
 
 import androidx.compose.material.icons.Icons
 import androidx.compose.material.icons.filled.AccountBox
-import androidx.compose.material.icons.filled.Add
-import androidx.compose.material.icons.filled.Call
 import androidx.compose.material.icons.filled.Favorite
 import androidx.compose.material.icons.filled.Home
 import androidx.compose.runtime.Composable
+import androidx.compose.runtime.collectAsState
 import androidx.compose.ui.Modifier
 import androidx.compose.ui.graphics.vector.ImageVector
 import androidx.navigation.NavHostController
 import androidx.navigation.compose.NavHost
 import androidx.navigation.compose.composable
+import com.example.bookjournal.books.external.google.BusquedaViewModel
+import com.example.bookjournal.books.external.google.DetallesViewModel
+import com.example.bookjournal.books.external.google.EstadoGlobalViewModel
 import com.example.bookjournal.ui.screens.PantallaBiblioteca
 import com.example.bookjournal.ui.screens.PantallaBusqueda
 import com.example.bookjournal.ui.screens.PantallaDetalles
@@ -20,6 +22,9 @@ import com.example.bookjournal.ui.screens.PantallaPerfil
 @Composable
 fun AppNavHost(
     navController: NavHostController,
+    busquedaViewModel: BusquedaViewModel,
+    detallesViewModel: DetallesViewModel,
+    estadoGlobalViewModel: EstadoGlobalViewModel,
     startDestination: Destination,
     modifier: Modifier = Modifier
 ) {
@@ -29,17 +34,16 @@ fun AppNavHost(
     ) {
         Destination.entries.forEach { destination ->
             composable(destination.route) {
+                estadoGlobalViewModel.pantallaActual(destination)
                when (destination) {
-                   Destination.BUSQUEDA -> PantallaBusqueda(navController)
-                   Destination.BIBLIOTECA -> PantallaBiblioteca(navController)
-                   Destination.PERFIL -> PantallaPerfil(navController)
-                   Destination.DETALLES -> PantallaDetalles(navController)
-
+                   Destination.BUSQUEDA -> PantallaBusqueda(modifier,navController, busquedaViewModel, detallesViewModel)
+                   Destination.BIBLIOTECA -> PantallaBiblioteca(modifier,navController)
+                   Destination.PERFIL -> PantallaPerfil(modifier,navController)
+                   Destination.DETALLES -> PantallaDetalles(modifier,navController, detallesViewModel)
                }
             }
         }
     }
-
 
     }
 enum class Destination(

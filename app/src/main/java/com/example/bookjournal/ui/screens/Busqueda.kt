@@ -1,6 +1,5 @@
 package com.example.bookjournal.ui.screens
 
-import android.R.attr.padding
 import androidx.compose.foundation.layout.*
 import androidx.compose.foundation.lazy.LazyColumn
 import androidx.compose.foundation.lazy.items
@@ -14,17 +13,19 @@ import androidx.compose.ui.Modifier
 import androidx.compose.ui.draw.clip
 import androidx.compose.ui.layout.ContentScale
 import androidx.compose.ui.unit.dp
-import androidx.lifecycle.viewmodel.compose.viewModel
 import androidx.navigation.NavHostController
 import coil.compose.AsyncImage
 import com.example.bookjournal.books.external.google.BookItem
 import com.example.bookjournal.books.external.google.BusquedaViewModel
+import com.example.bookjournal.books.external.google.DetallesViewModel
 
 
 @Composable
 fun PantallaBusqueda(
+    modifier: Modifier,
     navController: NavHostController,
-    busquedaViewModel: BusquedaViewModel = viewModel() // Inyecta el ViewModel
+    busquedaViewModel: BusquedaViewModel,
+    detallesViewModel: DetallesViewModel// Inyecta el ViewModel){}
 ) {
     var searchText by remember { mutableStateOf("") }
     val bookList = busquedaViewModel.bookList
@@ -66,6 +67,7 @@ fun PantallaBusqueda(
                 items(bookList) { libro ->
                     LibroItem(libro = libro, onClick = {
                         navController.navigate("Detalles")
+                        detallesViewModel.selectedBook(libro)
                         println("Libro seleccionado: ${libro.volumeInfo.title}")
                     })
                 }
