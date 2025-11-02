@@ -10,6 +10,7 @@ import androidx.compose.foundation.layout.padding
 import androidx.compose.foundation.layout.wrapContentSize
 import androidx.compose.material.icons.Icons
 import androidx.compose.material.icons.filled.Add
+import androidx.compose.material3.AlertDialog
 import androidx.compose.material3.FloatingActionButton
 import androidx.compose.material3.Icon
 import androidx.compose.material3.NavigationBar
@@ -17,6 +18,7 @@ import androidx.compose.material3.NavigationBarDefaults
 import androidx.compose.material3.NavigationBarItem
 import androidx.compose.material3.Scaffold
 import androidx.compose.material3.Text
+import androidx.compose.material3.TextButton
 import androidx.compose.runtime.Composable
 import androidx.compose.runtime.collectAsState
 import androidx.compose.runtime.getValue
@@ -25,6 +27,7 @@ import androidx.compose.runtime.saveable.rememberSaveable
 import androidx.compose.runtime.setValue
 import androidx.compose.ui.Modifier
 import androidx.compose.ui.tooling.preview.Preview
+import androidx.lifecycle.viewmodel.compose.viewModel
 import androidx.navigation.compose.rememberNavController
 import com.example.bookjournal.books.external.google.BusquedaViewModel
 import com.example.bookjournal.books.external.google.DetallesViewModel
@@ -41,10 +44,10 @@ class MainActivity : ComponentActivity() {
         setContent {
             BookJournalTheme {
                 val navController = rememberNavController()
-                val busquedaViewModel = BusquedaViewModel()
-                val detallesViewModel = DetallesViewModel()
+                val busquedaViewModel: BusquedaViewModel = viewModel()
+                val detallesViewModel: DetallesViewModel = viewModel()
                 val startDestination = Destination.BUSQUEDA
-                val estadoGlobalViewModel = EstadoGlobalViewModel()
+                val estadoGlobalViewModel: EstadoGlobalViewModel= viewModel()
                 var selectedDestination by rememberSaveable { mutableIntStateOf(startDestination.ordinal) }
 
                 Scaffold(
@@ -78,8 +81,8 @@ class MainActivity : ComponentActivity() {
                         if (pantallaActual == Destination.DETALLES) {
                             FloatingActionButton(
                                 onClick = {
-                                    // TODO: Aquí iría la lógica para añadir el libro a tu biblioteca
-                                    println("Botón flotante pulsado")
+                                    println("clicliclick: ")
+                                    detallesViewModel.addingBook(true)
                                 }
                             ) {
                                 Icon(
@@ -91,6 +94,47 @@ class MainActivity : ComponentActivity() {
 
                     }
                 ) { contentPadding ->
+                    val addingBook by detallesViewModel.addingBook.collectAsState()
+                    println("addingbook: "+ addingBook)
+                    if (addingBook) {
+                        AlertDialog(
+                            onDismissRequest = {
+                                // Se ejecuta si el usuario pulsa fuera del diálogo
+                                detallesViewModel.addingBook(false)
+                            },
+                            title = {
+                                Text("Añadir a Mi Biblioteca")
+                            },
+                            text = {
+                                // Obtenemos el título del libro desde el ViewModel de detalles
+                                val bookTitle =
+                                    detallesViewModel.libro?.volumeInfo?.title ?: "este libro"
+                                Text("¿Estás seguro de que quieres añadir '$bookTitle' a tu biblioteca?")
+                            },
+                            confirmButton = {
+                                TextButton(
+                                    onClick = {
+                                        // TODO: Aquí llamarías a la función del ViewModel para guardar el libro
+                                        println("Libro añadido!")
+                                        detallesViewModel.addingBook(false)
+                                        // Mostramos un mensaje de confirmación
+                                    }
+                                ) {
+                                    Text("Confirmar")
+                                }
+                            },
+                            dismissButton = {
+                                TextButton(
+                                    onClick = {
+                                        detallesViewModel.addingBook(false)
+                                    }
+                                ) {
+                                    Text("Cancelar")
+                                }
+                            }
+                        )
+                    }
+
                     AppNavHost(
                         navController, busquedaViewModel, detallesViewModel, estadoGlobalViewModel,
                         startDestination,

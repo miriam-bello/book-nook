@@ -6,7 +6,7 @@ import kotlinx.coroutines.flow.MutableStateFlow
 import kotlinx.coroutines.flow.asStateFlow
 
 class EstadoGlobalViewModel : ViewModel() {
-    var _pantalla = MutableStateFlow(Destination.BUSQUEDA)
+    private var _pantalla = MutableStateFlow(Destination.BUSQUEDA)
     val pantalla = _pantalla.asStateFlow()
 
 
