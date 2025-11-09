@@ -1,16 +1,20 @@
 package com.example.bookjournal
 
+import android.R.attr.checked
 import android.annotation.SuppressLint
 import android.os.Bundle
 import androidx.activity.ComponentActivity
 import androidx.activity.compose.setContent
 import androidx.activity.enableEdgeToEdge
+import androidx.compose.foundation.layout.Column
+import androidx.compose.foundation.layout.Row
 import androidx.compose.foundation.layout.fillMaxSize
 import androidx.compose.foundation.layout.padding
 import androidx.compose.foundation.layout.wrapContentSize
 import androidx.compose.material.icons.Icons
 import androidx.compose.material.icons.filled.Add
 import androidx.compose.material3.AlertDialog
+import androidx.compose.material3.Checkbox
 import androidx.compose.material3.FloatingActionButton
 import androidx.compose.material3.Icon
 import androidx.compose.material3.NavigationBar
@@ -23,10 +27,14 @@ import androidx.compose.runtime.Composable
 import androidx.compose.runtime.collectAsState
 import androidx.compose.runtime.getValue
 import androidx.compose.runtime.mutableIntStateOf
+import androidx.compose.runtime.mutableStateOf
+import androidx.compose.runtime.remember
 import androidx.compose.runtime.saveable.rememberSaveable
 import androidx.compose.runtime.setValue
+import androidx.compose.ui.Alignment
 import androidx.compose.ui.Modifier
 import androidx.compose.ui.tooling.preview.Preview
+import androidx.leanback.widget.Row
 import androidx.lifecycle.viewmodel.compose.viewModel
 import androidx.navigation.compose.rememberNavController
 import com.example.bookjournal.books.external.google.BusquedaViewModel
@@ -47,8 +55,12 @@ class MainActivity : ComponentActivity() {
                 val busquedaViewModel: BusquedaViewModel = viewModel()
                 val detallesViewModel: DetallesViewModel = viewModel()
                 val startDestination = Destination.BUSQUEDA
-                val estadoGlobalViewModel: EstadoGlobalViewModel= viewModel()
+                val estadoGlobalViewModel: EstadoGlobalViewModel = viewModel()
                 var selectedDestination by rememberSaveable { mutableIntStateOf(startDestination.ordinal) }
+                var checked by remember { mutableStateOf(true) }
+                var leidosChecked by remember { mutableStateOf(false) }
+                var pendientesChecked by remember { mutableStateOf(false) }
+                var leyendoChecked by remember { mutableStateOf(false) }
 
                 Scaffold(
                     bottomBar = {
@@ -95,7 +107,8 @@ class MainActivity : ComponentActivity() {
                     }
                 ) { contentPadding ->
                     val addingBook by detallesViewModel.addingBook.collectAsState()
-                    println("addingbook: "+ addingBook)
+                    println("addingbook: " + addingBook)
+
                     if (addingBook) {
                         AlertDialog(
                             onDismissRequest = {
@@ -103,14 +116,32 @@ class MainActivity : ComponentActivity() {
                                 detallesViewModel.addingBook(false)
                             },
                             title = {
-                                Text("Añadir a Mi Biblioteca")
+                                Column {
+                                    Text("¿A que lista quieres añadir este libro?")
+                                    Row(verticalAlignment = Alignment.CenterVertically) {
+                                        Text("Leidos")
+                                        Checkbox(
+                                            checked = leidosChecked,
+                                            onCheckedChange = { leidosChecked = it }
+                                        )
+                                    }
+                                    Row(verticalAlignment = Alignment.CenterVertically) {
+                                        Text("Pendientes")
+                                        Checkbox(
+                                            checked = pendientesChecked,
+                                            onCheckedChange = { pendientesChecked = it }
+                                        )
+                                    }
+                                    Row(verticalAlignment = Alignment.CenterVertically) {
+                                        Text("Leyendo")
+                                        Checkbox(
+                                            checked = leyendoChecked,
+                                            onCheckedChange = { leyendoChecked = it }
+                                        )
+                                    }
+                                }
                             },
-                            text = {
-                                // Obtenemos el título del libro desde el ViewModel de detalles
-                                val bookTitle =
-                                    detallesViewModel.libro?.volumeInfo?.title ?: "este libro"
-                                Text("¿Estás seguro de que quieres añadir '$bookTitle' a tu biblioteca?")
-                            },
+
                             confirmButton = {
                                 TextButton(
                                     onClick = {

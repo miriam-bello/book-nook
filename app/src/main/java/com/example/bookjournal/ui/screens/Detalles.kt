@@ -1,11 +1,16 @@
 package com.example.bookjournal.ui.screens
 
 import androidx.compose.foundation.layout.Column
+import androidx.compose.foundation.layout.Row
 import androidx.compose.foundation.layout.Spacer
 import androidx.compose.foundation.layout.fillMaxSize
+import androidx.compose.foundation.layout.fillMaxWidth
 import androidx.compose.foundation.layout.height
 import androidx.compose.foundation.layout.padding
+import androidx.compose.foundation.layout.size
+import androidx.compose.foundation.layout.width
 import androidx.compose.foundation.rememberScrollState
+import androidx.compose.foundation.shape.RoundedCornerShape
 import androidx.compose.foundation.verticalScroll
 import androidx.compose.material3.MaterialTheme
 import androidx.compose.material3.Text
@@ -28,41 +33,48 @@ fun PantallaDetalles(
     detallesViewModel: DetallesViewModel
 ) {
     val bookInfo = detallesViewModel.libro?.volumeInfo
-    Column (modifier = modifier
-        .fillMaxSize()
-        .verticalScroll(rememberScrollState()) // Permite el scroll vertical
-        .padding(),
-        horizontalAlignment = Alignment.CenterHorizontally )
+    Column(
+        modifier = modifier
+            .fillMaxSize()
+            .verticalScroll(rememberScrollState()) // Permite el scroll vertical
+            .padding(25.dp),
+        horizontalAlignment = Alignment.CenterHorizontally
+    )
     {
-        // Portada del libro
-        AsyncImage(
-            model = bookInfo?.imageLinks?.thumbnail?.replace("http://", "https://"),
-            contentDescription = "Portada de ${bookInfo?.title}",
-            modifier = Modifier
-                .height(250.dp) // Hacemos la imagen más grande
-                .clip(MaterialTheme.shapes.medium),
-            contentScale = ContentScale.Fit
-        )
-        Spacer(modifier = Modifier.height(16.dp))
-
-        // Título
-        Text(
-            text = bookInfo?.title ?: "Sin titulo",
-            style = MaterialTheme.typography.headlineSmall,
-            fontWeight = FontWeight.Bold
-        )
-
-        // Autores
-        if (!bookInfo?.authors.isNullOrEmpty()) {
-            Spacer(modifier = Modifier.height(4.dp))
-            Text(
-                text = "por ${bookInfo.authors.joinToString(", ")}",
-                style = MaterialTheme.typography.titleMedium,
-                fontStyle = FontStyle.Italic
+        Row(
+            modifier = Modifier.fillMaxWidth(),
+            verticalAlignment = Alignment.Top // Alineamos los elementos al tope del Row
+        ) {
+            // Portada del libro
+            AsyncImage(
+                model = bookInfo?.imageLinks?.thumbnail?.replace("http://", "https://"),
+                contentDescription = "Portada de ${bookInfo?.title}",
+                modifier = Modifier
+                    .size(width = 100.dp, height = 100.dp)
+                    .clip(RoundedCornerShape(8.dp)),
+                contentScale = ContentScale.Crop
             )
-        }
+            Spacer(modifier = Modifier.width(25.dp))
+            Column(modifier = Modifier.weight(1f)) {
+                // Título
+                Text(
+                    text = bookInfo?.title ?: "Sin titulo",
+                    style = MaterialTheme.typography.headlineSmall,
+                    fontWeight = FontWeight.Bold
+                )
 
-        Spacer(modifier = Modifier.height(24.dp))
+                // Autores
+                if (!bookInfo?.authors.isNullOrEmpty()) {
+                    Spacer(modifier = Modifier.height(4.dp))
+                    Text(
+                        text = "por ${bookInfo.authors.joinToString(", ")}",
+                        style = MaterialTheme.typography.titleMedium,
+                        fontStyle = FontStyle.Italic
+                    )
+                }
+            }
+        }
+        Spacer(modifier = Modifier.height(16.dp))
 
         // Descripción
         if (!bookInfo?.description.isNullOrBlank()) {
@@ -76,4 +88,3 @@ fun PantallaDetalles(
 
     }
 }
-
