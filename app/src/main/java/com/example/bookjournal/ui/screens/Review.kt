@@ -51,6 +51,8 @@ fun PantallaReview(
     var rating by remember { mutableStateOf(0) } // Estado para la puntuación de estrellas
     var spicyRating by remember { mutableStateOf(0) } // Estado para la puntuación de spicy
     var isFavorite by remember { mutableStateOf(false) } // Estado para el Switch
+    var isRecomendado by remember { mutableStateOf(false) } // Estado para el Switch
+
 
     Column(
         modifier = modifier
@@ -74,7 +76,7 @@ fun PantallaReview(
                     .clip(RoundedCornerShape(8.dp)),
                 contentScale = ContentScale.Crop
             )
-            Spacer(modifier = Modifier.width(25.dp))
+            Spacer(modifier = Modifier.width(20.dp))
 
             Column(modifier = Modifier.weight(1f)) {
                 // Título
@@ -84,8 +86,8 @@ fun PantallaReview(
                     fontWeight = FontWeight.Bold
                 )
 
-
                 Spacer(modifier = Modifier.height(4.dp))
+
                 // Autor
                 Text(
                     text = "autor "
@@ -98,7 +100,7 @@ fun PantallaReview(
         }
 
         //Puntuación, spicy, reseña y add a fav
-        Spacer(modifier = Modifier.height(24.dp))
+        Spacer(modifier = Modifier.height(20.dp))
 
         //puntuacion
         Text(
@@ -120,7 +122,7 @@ fun PantallaReview(
             }
         }
 
-        Spacer(modifier = Modifier.height(15.dp))
+        Spacer(modifier = Modifier.height(10.dp))
 
         //spicy
         Text(
@@ -142,7 +144,7 @@ fun PantallaReview(
             }
         }
 
-        Spacer(modifier = Modifier.height(24.dp))
+        Spacer(modifier = Modifier.height(20.dp))
 
         //escribir reseña
         OutlinedTextField(
@@ -155,7 +157,22 @@ fun PantallaReview(
             singleLine = false
         )
 
-        Spacer(modifier = Modifier.height(24.dp))
+        Spacer(modifier = Modifier.height(15.dp))
+
+        //Marcar como recomendado
+        Row(
+            modifier = Modifier.fillMaxWidth(),
+            verticalAlignment = Alignment.CenterVertically,
+            horizontalArrangement = Arrangement.SpaceBetween
+        ) {
+            Text(
+                text = "Marcar como recomendado"
+            )
+            Switch(
+                checked = isRecomendado,
+                onCheckedChange = { isRecomendado = it }
+            )
+        }
 
         //Marcar como favorito
         Row(
@@ -164,7 +181,7 @@ fun PantallaReview(
             horizontalArrangement = Arrangement.SpaceBetween
         ) {
             Text(
-                text = "Marcar como favorito?"
+                text = "Marcar como favorito"
             )
             Switch(
                 checked = isFavorite,
@@ -172,7 +189,7 @@ fun PantallaReview(
             )
         }
 
-        Spacer(modifier = Modifier.height(24.dp))
+        Spacer(modifier = Modifier.height(10.dp))
 
         // Botón de Guardar
         Button(
