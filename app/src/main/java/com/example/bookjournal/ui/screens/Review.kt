@@ -17,6 +17,7 @@ import androidx.compose.material.icons.Icons
 import androidx.compose.material.icons.filled.Favorite
 import androidx.compose.material.icons.filled.FavoriteBorder
 import androidx.compose.material.icons.filled.Star
+import androidx.compose.material3.Button
 import androidx.compose.material3.Icon
 import androidx.compose.material3.IconButton
 import androidx.compose.material3.MaterialTheme
@@ -113,13 +114,13 @@ fun PantallaReview(
                         imageVector = if (index <= rating) Icons.Filled.Star else Icons.Filled.Star,
                         contentDescription = "Estrella $index",
                         tint = if (index <= rating) Color.Yellow else MaterialTheme.colorScheme.onSurfaceVariant,
-                        modifier = Modifier.size(40.dp) // <-- Aumenta el tamaño aquí
+                        modifier = Modifier.size(40.dp)
                     )
                 }
             }
         }
 
-        Spacer(modifier = Modifier.height(24.dp))
+        Spacer(modifier = Modifier.height(15.dp))
 
         //spicy
         Text(
@@ -135,7 +136,7 @@ fun PantallaReview(
                         imageVector = if (index <= spicyRating) Icons.Filled.Favorite else Icons.Filled.FavoriteBorder,
                         contentDescription = "Spicy $index",
                         tint = if (index <= spicyRating) Color.Red else MaterialTheme.colorScheme.onSurfaceVariant,
-                        modifier = Modifier.size(40.dp) // <-- Aumenta el tamaño aquí
+                        modifier = Modifier.size(40.dp)
                     )
                 }
             }
@@ -150,7 +151,7 @@ fun PantallaReview(
             label = { Text("Escribe tu reseña...") },
             modifier = Modifier
                 .fillMaxWidth()
-                .height(300.dp), // Ajusta la altura como necesites
+                .height(350.dp),
             singleLine = false
         )
 
@@ -169,6 +170,16 @@ fun PantallaReview(
                 checked = isFavorite,
                 onCheckedChange = { isFavorite = it }
             )
+        }
+
+        Spacer(modifier = Modifier.height(24.dp))
+
+        // Botón de Guardar
+        Button(
+            onClick = { /* TODO: Lógica para guardar la reseña */ },
+            modifier = Modifier.fillMaxWidth()
+        ) {
+            Text("Guardar Reseña")
         }
     }
 }
