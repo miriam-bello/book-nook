@@ -1,11 +1,15 @@
 package com.example.bookjournal.books.external.google
 
 import androidx.lifecycle.ViewModel
-import com.example.bookjournal.ui.navegation.Destination
+import androidx.lifecycle.viewModelScope
+import com.example.bookjournal.books.model.Estatus
+import com.example.bookjournal.books.model.Libro
+import com.example.bookjournal.books.persistencia.LibroRepositorio
 import kotlinx.coroutines.flow.MutableStateFlow
 import kotlinx.coroutines.flow.asStateFlow
+import kotlinx.coroutines.launch
 
-class DetallesViewModel : ViewModel() {
+class DetallesViewModel(val libroRepository: LibroRepositorio) : ViewModel() {
     var libro: BookItem? = null;
     private var _addingBook = MutableStateFlow(false);
     val addingBook = _addingBook.asStateFlow()
@@ -18,4 +22,46 @@ class DetallesViewModel : ViewModel() {
     fun selectedBook(bookItem: BookItem) {
         libro = bookItem
     }
+
+    fun bookItemToLibro(bookItem: BookItem, estado: Estatus): Libro {
+        return Libro(
+            googleId = bookItem.id,
+            titulo = bookItem.volumeInfo.title,
+            autor = bookItem.volumeInfo.authors,
+            sinopsis = bookItem.volumeInfo.description,
+            editorial = bookItem.volumeInfo.publisher,
+            genero = bookItem.volumeInfo.categories,
+            paginas = bookItem.volumeInfo.pageCount,
+            fechaPublicacion = bookItem.volumeInfo.publishedDate,
+            valoracion = null,
+            cover = bookItem.volumeInfo.imageLinks,
+            idioma = bookItem.volumeInfo.language,
+            puntacion = null,
+            spicy = null,
+            resenha = null,
+            esFavorito = null,
+            esRecomendado = null,
+            estatus = estado
+        )
+    }
+
+    fun marcarLeyendo() {
+        viewModelScope.launch {
+            libroRepository.insertLibro(bookItemToLibro(libro!!, Estatus.LEYENDO))
+            print("marcando libro como leido")
+        }
+    }
+
+    fun marcarLeido() {
+        viewModelScope.launch {
+            libroRepository.insertLibro(bookItemToLibro(libro!!, Estatus.LEIDO))
+        }
+    }
+
+    fun marcarPendiente() {
+        viewModelScope.launch {
+            libroRepository.insertLibro(bookItemToLibro(libro!!, Estatus.PENDIENTE))
+        }
+    }
+
 }

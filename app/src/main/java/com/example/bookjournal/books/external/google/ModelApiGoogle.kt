@@ -16,11 +16,22 @@ data class VolumeInfo(
     val title: String,
     val authors: List<String>?,
     val description: String?,
-    val imageLinks: ImageLinks?
+    val imageLinks: ImageLink?,
+    val pageCount: Int?,
+    val industryIdentifiers: List<Identifier>?,
+    val publishedDate: String?,
+    val publisher: String?,
+    val categories: List<String>?,
+    val language: String?
+)
+
+data class Identifier(
+    val type: String,
+    val identifier: String
 )
 
 // Contiene las URLs de las imágenes de la portada
-data class ImageLinks(
+data class ImageLink(
     val smallThumbnail: String?,
     val thumbnail: String?
 )

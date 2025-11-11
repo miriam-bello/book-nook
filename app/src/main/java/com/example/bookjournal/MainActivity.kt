@@ -40,12 +40,15 @@ import androidx.navigation.compose.rememberNavController
 import com.example.bookjournal.books.external.google.BusquedaViewModel
 import com.example.bookjournal.books.external.google.DetallesViewModel
 import com.example.bookjournal.books.external.google.EstadoGlobalViewModel
+import com.example.bookjournal.books.persistencia.AppContainer
 import com.example.bookjournal.ui.navegation.AppNavHost
 import com.example.bookjournal.ui.navegation.Destination
 import com.example.bookjournal.ui.theme.BookJournalTheme
 
 class MainActivity : ComponentActivity() {
-    @SuppressLint("ViewModelConstructorInComposable")
+   // @SuppressLint("ViewModelConstructorInComposable")
+    val appContainer by lazy { AppContainer(this) }
+
     override fun onCreate(savedInstanceState: Bundle?) {
         super.onCreate(savedInstanceState)
         enableEdgeToEdge()
@@ -53,7 +56,7 @@ class MainActivity : ComponentActivity() {
             BookJournalTheme {
                 val navController = rememberNavController()
                 val busquedaViewModel: BusquedaViewModel = viewModel()
-                val detallesViewModel: DetallesViewModel = viewModel()
+                val detallesViewModel: DetallesViewModel = DetallesViewModel(appContainer.provideLibroRepositorio())
                 val startDestination = Destination.BUSQUEDA
                 val estadoGlobalViewModel: EstadoGlobalViewModel = viewModel()
                 var selectedDestination by rememberSaveable { mutableIntStateOf(startDestination.ordinal) }
@@ -122,7 +125,8 @@ class MainActivity : ComponentActivity() {
                                         Text("Leidos")
                                         Checkbox(
                                             checked = leidosChecked,
-                                            onCheckedChange = { leidosChecked = it }
+                                            onCheckedChange = { leidosChecked = it
+                                                detallesViewModel.marcarLeido()}
                                         )
                                     }
                                     Row(verticalAlignment = Alignment.CenterVertically) {
