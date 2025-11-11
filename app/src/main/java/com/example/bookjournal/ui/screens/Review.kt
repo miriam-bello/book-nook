@@ -1,13 +1,185 @@
 package com.example.bookjournal.ui.screens
 
+import androidx.compose.foundation.layout.Arrangement
+import androidx.compose.foundation.layout.Column
+import androidx.compose.foundation.layout.Row
+import androidx.compose.foundation.layout.Spacer
+import androidx.compose.foundation.layout.fillMaxSize
+import androidx.compose.foundation.layout.fillMaxWidth
+import androidx.compose.foundation.layout.height
+import androidx.compose.foundation.layout.padding
+import androidx.compose.foundation.layout.size
+import androidx.compose.foundation.layout.width
+import androidx.compose.foundation.rememberScrollState
+import androidx.compose.foundation.shape.RoundedCornerShape
+import androidx.compose.foundation.verticalScroll
+import androidx.compose.material.icons.Icons
+import androidx.compose.material.icons.filled.Favorite
+import androidx.compose.material.icons.filled.FavoriteBorder
+import androidx.compose.material.icons.filled.Star
+import androidx.compose.material3.Icon
+import androidx.compose.material3.IconButton
+import androidx.compose.material3.MaterialTheme
+import androidx.compose.material3.OutlinedTextField
+import androidx.compose.material3.Switch
 import androidx.compose.material3.Text
 import androidx.compose.runtime.Composable
+import androidx.compose.runtime.getValue
+import androidx.compose.runtime.mutableStateOf
+import androidx.compose.runtime.remember
+import androidx.compose.runtime.setValue
+import androidx.compose.ui.Alignment
+import androidx.compose.ui.Modifier
+import androidx.compose.ui.draw.clip
+import androidx.compose.ui.graphics.Color
+import androidx.compose.ui.layout.ContentScale
+import androidx.compose.ui.text.font.FontWeight
+import androidx.compose.ui.tooling.preview.Preview
+import androidx.compose.ui.unit.dp
 import androidx.navigation.NavHostController
+import androidx.navigation.compose.rememberNavController
+import coil.compose.AsyncImage
+import com.example.bookjournal.ui.theme.BookJournalTheme
 
 @Composable
 fun PantallaReview(
+    modifier: Modifier,
     navController: NavHostController
 ) {
+    var reviewText by remember { mutableStateOf("") } // Estado para el área de texto
+    var rating by remember { mutableStateOf(0) } // Estado para la puntuación de estrellas
+    var spicyRating by remember { mutableStateOf(0) } // Estado para la puntuación de spicy
+    var isFavorite by remember { mutableStateOf(false) } // Estado para el Switch
 
-    Text("Review")
+    Column(
+        modifier = modifier
+            .fillMaxSize()
+            .verticalScroll(rememberScrollState()) // Permite el scroll vertical
+            .padding(25.dp),
+        horizontalAlignment = Alignment.CenterHorizontally
+    )
+    {
+        //cabecera con titulo, imagen, autor y genero
+        Row(
+            modifier = Modifier.fillMaxWidth(),
+            verticalAlignment = Alignment.Top // Alineamos los elementos al tope del Row
+        ) {
+            // Portada del libro
+            AsyncImage(
+                model = "https://covers.openlibrary.org/b/id/8265091-L.jpg",
+                contentDescription = "Portada de libro",
+                modifier = Modifier
+                    .size(width = 100.dp, height = 100.dp)
+                    .clip(RoundedCornerShape(8.dp)),
+                contentScale = ContentScale.Crop
+            )
+            Spacer(modifier = Modifier.width(25.dp))
+
+            Column(modifier = Modifier.weight(1f)) {
+                // Título
+                Text(
+                    text = "Titulo",
+                    style = MaterialTheme.typography.headlineSmall,
+                    fontWeight = FontWeight.Bold
+                )
+
+
+                Spacer(modifier = Modifier.height(4.dp))
+                // Autor
+                Text(
+                    text = "autor "
+                )
+                Text(
+                    text = "genero "
+                )
+            }
+
+        }
+
+        //Puntuación, spicy, reseña y add a fav
+        Spacer(modifier = Modifier.height(24.dp))
+
+        //puntuacion
+        Text(
+            text = "Puntuación:"
+        )
+        Row(
+            modifier = Modifier.fillMaxWidth(),
+            horizontalArrangement = Arrangement.Center
+        ) {
+            (1..5).forEach { index ->
+                IconButton(onClick = { rating = index }) {
+                    Icon(
+                        imageVector = if (index <= rating) Icons.Filled.Star else Icons.Filled.Star,
+                        contentDescription = "Estrella $index",
+                        tint = if (index <= rating) Color.Yellow else MaterialTheme.colorScheme.onSurfaceVariant,
+                        modifier = Modifier.size(40.dp) // <-- Aumenta el tamaño aquí
+                    )
+                }
+            }
+        }
+
+        Spacer(modifier = Modifier.height(24.dp))
+
+        //spicy
+        Text(
+            text = "Spicy:"
+        )
+        Row(
+            modifier = Modifier.fillMaxWidth(),
+            horizontalArrangement = Arrangement.Center
+        ) {
+            (1..5).forEach { index ->
+                IconButton(onClick = { spicyRating = index }) {
+                    Icon(
+                        imageVector = if (index <= spicyRating) Icons.Filled.Favorite else Icons.Filled.FavoriteBorder,
+                        contentDescription = "Spicy $index",
+                        tint = if (index <= spicyRating) Color.Red else MaterialTheme.colorScheme.onSurfaceVariant,
+                        modifier = Modifier.size(40.dp) // <-- Aumenta el tamaño aquí
+                    )
+                }
+            }
+        }
+
+        Spacer(modifier = Modifier.height(24.dp))
+
+        //escribir reseña
+        OutlinedTextField(
+            value = reviewText,
+            onValueChange = { reviewText = it },
+            label = { Text("Escribe tu reseña...") },
+            modifier = Modifier
+                .fillMaxWidth()
+                .height(300.dp), // Ajusta la altura como necesites
+            singleLine = false
+        )
+
+        Spacer(modifier = Modifier.height(24.dp))
+
+        //Marcar como favorito
+        Row(
+            modifier = Modifier.fillMaxWidth(),
+            verticalAlignment = Alignment.CenterVertically,
+            horizontalArrangement = Arrangement.SpaceBetween
+        ) {
+            Text(
+                text = "Marcar como favorito?"
+            )
+            Switch(
+                checked = isFavorite,
+                onCheckedChange = { isFavorite = it }
+            )
+        }
+    }
+}
+
+@Preview(showBackground = true)
+@Composable
+fun PantallaReviewPreview() {
+    BookJournalTheme {
+        PantallaReview(
+            modifier = Modifier.fillMaxSize(),
+            navController = rememberNavController()
+        )
+    }
 }

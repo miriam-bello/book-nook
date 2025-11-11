@@ -72,7 +72,7 @@ fun PantallaPerfil(
         //-----------------leyendo-----------------
         item {
             Text(
-                text = "Actualmente leyendo",
+                text = "Actualmente leyendo:",
                 textAlign = TextAlign.Center,
             )
             Spacer(modifier = Modifier.height(8.dp))
@@ -80,20 +80,26 @@ fun PantallaPerfil(
                 modifier = Modifier.size(width = 150.dp, height = 150.dp), // Tamaño fijo
                 onClick = { },
                 elevation = CardDefaults.cardElevation(defaultElevation = 4.dp),
+
             ) {
                 AsyncImage(
                     model = "https://covers.openlibrary.org/b/id/8265091-L.jpg", // URL de ejemplo
                     contentDescription = "Portada del libro actualmente leyendo",
                     modifier = Modifier.fillMaxWidth(), // Rellena la tarjeta
                     contentScale = ContentScale.Crop,
+
+                )
+                Text(
+                    text = "Titulo",
+                    textAlign = TextAlign.Center,
                 )
             }
         }
 
-        //-----------------TBR-----------------
+        //-----------------Reviews-----------------
         item {
             Text(
-                text = "Próximas lecturas",
+                text = "Reviews",
                 textAlign = TextAlign.Center,
                 modifier = Modifier.fillMaxWidth()
             )
@@ -121,24 +127,19 @@ fun BookRowItem(bookTitle: String) {
 
     ) {
         Column(
-            modifier = Modifier.padding(8.dp),
             horizontalAlignment = Alignment.CenterHorizontally
         ) {
             AsyncImage(
                 model = "https://covers.openlibrary.org/b/id/8265091-L.jpg", // URL de ejemplo
                 contentDescription = "Portada de $bookTitle",
                 modifier = Modifier
-
-                    .fillMaxWidth()
-                    .clip(RoundedCornerShape(4.dp)),
+                    .fillMaxWidth(),
                 contentScale = ContentScale.Crop
             )
-            Spacer(modifier = Modifier.height(8.dp)) // Spacer vertical
+
             Text(
                 text = bookTitle,
                 textAlign = TextAlign.Center, // Texto centrado
-                maxLines = 2,
-                overflow = TextOverflow.Ellipsis
             )
         }
     }
