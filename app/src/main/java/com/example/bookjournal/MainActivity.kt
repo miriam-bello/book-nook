@@ -125,8 +125,7 @@ class MainActivity : ComponentActivity() {
                                         Text("Leidos")
                                         Checkbox(
                                             checked = leidosChecked,
-                                            onCheckedChange = { leidosChecked = it
-                                                detallesViewModel.marcarLeido()}
+                                            onCheckedChange = { leidosChecked = it }
                                         )
                                     }
                                     Row(verticalAlignment = Alignment.CenterVertically) {
@@ -149,10 +148,22 @@ class MainActivity : ComponentActivity() {
                             confirmButton = {
                                 TextButton(
                                     onClick = {
-                                        // TODO: Aquí llamarías a la función del ViewModel para guardar el libro
-                                        println("Libro añadido!")
+                                        if (leidosChecked) {
+                                            detallesViewModel.marcarLeido()
+                                            println("Libro añadido!")
+                                        }
+
+                                        if (pendientesChecked) {
+                                            detallesViewModel.marcarPendiente()
+                                            println("Libro añadido!")
+                                        }
+
+                                        if (leyendoChecked){
+                                            detallesViewModel.marcarLeyendo()
+                                            println("Libro añadido!")
+                                        }
+
                                         detallesViewModel.addingBook(false)
-                                        // Mostramos un mensaje de confirmación
                                     }
                                 ) {
                                     Text("Confirmar")
