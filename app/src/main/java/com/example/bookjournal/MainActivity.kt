@@ -37,6 +37,7 @@ import androidx.compose.ui.tooling.preview.Preview
 import androidx.leanback.widget.Row
 import androidx.lifecycle.viewmodel.compose.viewModel
 import androidx.navigation.compose.rememberNavController
+import com.example.bookjournal.books.external.google.BibliotecaViewModel
 import com.example.bookjournal.books.external.google.BusquedaViewModel
 import com.example.bookjournal.books.external.google.DetallesViewModel
 import com.example.bookjournal.books.external.google.EstadoGlobalViewModel
@@ -56,6 +57,7 @@ class MainActivity : ComponentActivity() {
             BookJournalTheme {
                 val navController = rememberNavController()
                 val busquedaViewModel: BusquedaViewModel = viewModel()
+                val bibliotecaViewModel: BibliotecaViewModel  = BibliotecaViewModel(appContainer.provideLibroRepositorio())
                 val detallesViewModel: DetallesViewModel = DetallesViewModel(appContainer.provideLibroRepositorio())
                 val startDestination = Destination.BUSQUEDA
                 val estadoGlobalViewModel: EstadoGlobalViewModel = viewModel()
@@ -96,7 +98,6 @@ class MainActivity : ComponentActivity() {
                         if (pantallaActual == Destination.DETALLES) {
                             FloatingActionButton(
                                 onClick = {
-                                    println("clicliclick: ")
                                     detallesViewModel.addingBook(true)
                                 }
                             ) {
@@ -182,7 +183,7 @@ class MainActivity : ComponentActivity() {
                     }
 
                     AppNavHost(
-                        navController, busquedaViewModel, detallesViewModel, estadoGlobalViewModel,
+                        navController, busquedaViewModel, detallesViewModel, bibliotecaViewModel , estadoGlobalViewModel,
                         startDestination,
                         modifier = Modifier
                             .padding(contentPadding)

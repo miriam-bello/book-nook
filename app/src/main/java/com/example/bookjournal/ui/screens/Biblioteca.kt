@@ -17,8 +17,12 @@ import androidx.compose.foundation.lazy.grid.items
 import androidx.compose.foundation.shape.RoundedCornerShape
 import androidx.compose.material.icons.Icons
 import androidx.compose.material.icons.filled.Check
+import androidx.compose.material.icons.filled.Info
+import androidx.compose.material.icons.filled.Menu
+import androidx.compose.material.icons.filled.Star
 import androidx.compose.material3.Card
 import androidx.compose.material3.Icon
+import androidx.compose.material3.IconButton
 import androidx.compose.material3.MaterialTheme
 import androidx.compose.material3.Text
 import androidx.compose.material3.TextField
@@ -30,21 +34,29 @@ import androidx.compose.runtime.setValue
 import androidx.compose.ui.Alignment
 import androidx.compose.ui.Modifier
 import androidx.compose.ui.draw.clip
+import androidx.compose.ui.graphics.Color
 import androidx.compose.ui.layout.ContentScale
 import androidx.compose.ui.text.style.TextAlign
 import androidx.compose.ui.text.style.TextOverflow
 import androidx.compose.ui.unit.dp
 import androidx.navigation.NavHostController
 import coil.compose.AsyncImage
+import com.example.bookjournal.books.external.google.BibliotecaViewModel
+import com.example.bookjournal.books.model.Libro
+import com.example.bookjournal.books.persistencia.LibroRepositorio
 
 @Composable
 fun PantallaBiblioteca(
     modifier: Modifier,
-    navController: NavHostController
+    navController: NavHostController,
+    bibliotecaViewModel: BibliotecaViewModel
 ) {
     var searchText by remember { mutableStateOf("") }
     // Listas de ejemplo para cada categoría
-    val librosList = List(21) { "Leído $it" }
+    var librosList by remember { mutableStateOf(emptyList<Libro>()) }
+
+    // Inicializar la biblioteca by mutableStateOf(emptyList())
+    bibliotecaViewModel.inicializarBiblioteca()
 
     // LazyVerticalGrid para mostrar los libros en una cuadrícula
     LazyVerticalGrid(
@@ -74,30 +86,63 @@ fun PantallaBiblioteca(
                     .padding(vertical = 16.dp),
                 horizontalArrangement = Arrangement.SpaceAround
             ) {
-                Icon(imageVector = Icons.Default.Check, contentDescription = "Leídos")
-                Icon(imageVector = Icons.Default.Check, contentDescription = "Pendientes")
-                Icon(imageVector = Icons.Default.Check, contentDescription = "Leyendo")
+                //Boton libros leidos
+                IconButton(onClick = {
+                    librosList = bibliotecaViewModel.leidosList
+                println(librosList)
+
+                }) {
+                    Icon(
+                        imageVector = Icons.Filled.Check,
+                        contentDescription = "Leídos",
+                    )
+                }
+
+                //Boton libros leyendo
+                IconButton(onClick = {
+                    librosList = bibliotecaViewModel.leyendoList
+                    println(librosList)
+
+                }) {
+                    Icon(
+                        imageVector = Icons.Filled.Menu,
+                        contentDescription = "Leyendo",
+                    )
+                }
+
+                //Boton libros pendientes
+                IconButton(onClick = {
+                    librosList = bibliotecaViewModel.pendientesList
+                    println(librosList)
+
+                }) {
+                    Icon(
+                        imageVector = Icons.Filled.Info,
+                        contentDescription = "pendientes",
+                    )
+                }
+
             }
         }
 
         // Aquí empieza la lista de libros en la cuadrícula
-        items(librosList) { bookTitle ->
-            BookItem(bookTitle = bookTitle)
+        items(librosList) { libro ->
+            BookItem(libro = libro)
         }
     }
 }
 
 // Composable reutilizable para cada libro, adaptado para la cuadrícula
 @Composable
-fun BookItem(bookTitle: String) {
+fun BookItem(libro: Libro) {
     Card {
         Column(
             modifier = Modifier.padding(8.dp),
             horizontalAlignment = Alignment.CenterHorizontally
         ) {
             AsyncImage(
-                model = "https://covers.openlibrary.org/b/id/8265091-L.jpg", // URL de ejemplo
-                contentDescription = "Portada de $bookTitle",
+                model = libro.cover?.smallThumbnail?.replace("http://", "https://"),
+                contentDescription = "Portada de ${libro.titulo}",
                 modifier = Modifier
                     .size(width = 150.dp, height = 150.dp)
                     .clip(RoundedCornerShape(8.dp)),
@@ -105,8 +150,8 @@ fun BookItem(bookTitle: String) {
             )
             Spacer(modifier = Modifier.height(8.dp))
             Text(
-                text = bookTitle,
-                style = MaterialTheme.typography.bodySmall, // Texto más pequeño
+                text = libro.titulo,
+                style = MaterialTheme.typography.bodySmall,
                 textAlign = TextAlign.Center,
                 maxLines = 2,
                 overflow = TextOverflow.Ellipsis

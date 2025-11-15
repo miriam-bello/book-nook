@@ -11,6 +11,7 @@ import androidx.compose.ui.graphics.vector.ImageVector
 import androidx.navigation.NavHostController
 import androidx.navigation.compose.NavHost
 import androidx.navigation.compose.composable
+import com.example.bookjournal.books.external.google.BibliotecaViewModel
 import com.example.bookjournal.books.external.google.BusquedaViewModel
 import com.example.bookjournal.books.external.google.DetallesViewModel
 import com.example.bookjournal.books.external.google.EstadoGlobalViewModel
@@ -24,6 +25,7 @@ fun AppNavHost(
     navController: NavHostController,
     busquedaViewModel: BusquedaViewModel,
     detallesViewModel: DetallesViewModel,
+    bibliotecaViewModel: BibliotecaViewModel,
     estadoGlobalViewModel: EstadoGlobalViewModel,
     startDestination: Destination,
     modifier: Modifier = Modifier
@@ -37,7 +39,7 @@ fun AppNavHost(
                 estadoGlobalViewModel.pantallaActual(destination)
                when (destination) {
                    Destination.BUSQUEDA -> PantallaBusqueda(modifier,navController, busquedaViewModel, detallesViewModel)
-                   Destination.BIBLIOTECA -> PantallaBiblioteca(modifier,navController)
+                   Destination.BIBLIOTECA -> PantallaBiblioteca(modifier,navController, bibliotecaViewModel)
                    Destination.PERFIL -> PantallaPerfil(modifier,navController)
                    Destination.DETALLES -> PantallaDetalles(modifier,navController, detallesViewModel)
                }

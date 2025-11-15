@@ -8,7 +8,7 @@ import androidx.room.TypeConverters
 import com.example.bookjournal.books.model.Converters
 import com.example.bookjournal.books.model.Libro
 
-@Database(entities = [Libro::class], version = 1)
+@Database(entities = [Libro::class], version = 2)
 @TypeConverters(Converters::class)
 abstract class LibroDatabase : RoomDatabase() {
     abstract fun libroDao(): LibroDao

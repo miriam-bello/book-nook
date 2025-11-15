@@ -26,7 +26,7 @@ data class Libro(
     val resenha: String?,
     val esFavorito: Boolean?,
     val esRecomendado: Boolean?,
-    val estatus: Estatus?
+    val estatus: Estatus
 )
 
 enum class Estatus {
