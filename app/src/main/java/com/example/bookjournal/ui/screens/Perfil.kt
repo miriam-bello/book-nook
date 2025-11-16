@@ -80,6 +80,9 @@ fun PantallaPerfil(
                 modifier = Modifier.size(width = 150.dp, height = 150.dp), // Tamaño fijo
                 onClick = { },
                 elevation = CardDefaults.cardElevation(defaultElevation = 4.dp),
+                colors = CardDefaults.cardColors(
+                    containerColor = MaterialTheme.colorScheme.surfaceVariant,
+                )
 
             ) {
                 AsyncImage(
@@ -122,7 +125,7 @@ fun PantallaPerfil(
 @Composable
 fun BookRowItem(bookTitle: String) {
     Card(
-        modifier = Modifier.size(width = 150.dp, height = 150.dp), // Tamaño fijo
+        modifier = Modifier.size(width = 150.dp, height = 150.dp),
         elevation = CardDefaults.cardElevation(defaultElevation = 2.dp)
 
     ) {
@@ -139,7 +142,7 @@ fun BookRowItem(bookTitle: String) {
 
             Text(
                 text = bookTitle,
-                textAlign = TextAlign.Center, // Texto centrado
+                textAlign = TextAlign.Center,
             )
         }
     }

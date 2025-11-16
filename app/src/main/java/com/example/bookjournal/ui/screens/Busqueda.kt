@@ -18,6 +18,7 @@ import coil.compose.AsyncImage
 import com.example.bookjournal.books.external.google.BookItem
 import com.example.bookjournal.books.external.google.BusquedaViewModel
 import com.example.bookjournal.books.external.google.DetallesViewModel
+import com.example.bookjournal.books.model.Estatus
 
 
 @Composable
@@ -49,9 +50,26 @@ fun PantallaBusqueda(
                 searchText = it
                 // Llama al ViewModel para buscar
                 busquedaViewModel.onSearchTextChanged(searchText)
+
             },
             label = { Text("Buscar libros...") },
-            modifier = Modifier.fillMaxWidth()
+            modifier = Modifier.fillMaxWidth(),
+            colors = TextFieldDefaults.colors(
+                // Color del contenedor (fondo) cuando está enfocado
+                focusedContainerColor = MaterialTheme.colorScheme.surface,
+                // Color del contenedor cuando no está enfocado
+                unfocusedContainerColor = MaterialTheme.colorScheme.surface,
+                // Color del texto
+                focusedTextColor = MaterialTheme.colorScheme.onSurface,
+                unfocusedTextColor = MaterialTheme.colorScheme.onSurfaceVariant,
+                // Color de la línea inferior (indicador) cuando está enfocado
+                focusedIndicatorColor = MaterialTheme.colorScheme.primary,
+                // Color de la línea inferior cuando no está enfocado
+                unfocusedIndicatorColor = MaterialTheme.colorScheme.outline,
+                // Color del cursor
+                cursorColor = MaterialTheme.colorScheme.primary
+            )
+
         )
 
         Spacer(modifier = Modifier.height(8.dp))
@@ -67,8 +85,13 @@ fun PantallaBusqueda(
                 items(bookList) { libro ->
                     LibroItem(libro = libro, onClick = {
                         navController.navigate("Detalles")
-                        detallesViewModel.selectedBook(libro)
-                        println("Libro seleccionado: ${libro.volumeInfo.title}")
+                        detallesViewModel.selectedBook(
+                            detallesViewModel.bookItemToLibro(
+                                libro,
+                                Estatus.PENDIENTE
+                            )
+                        )
+                        searchText = ""
                     })
                 }
             }
@@ -82,7 +105,9 @@ fun LibroItem(libro: BookItem, onClick: () -> Unit) {
         modifier = Modifier.fillMaxWidth(),
         onClick = onClick,
         elevation = CardDefaults.cardElevation(defaultElevation = 2.dp),
-
+        colors = CardDefaults.cardColors(
+            containerColor = MaterialTheme.colorScheme.surfaceVariant,
+        )
     ) {
         Row(
             modifier = Modifier.padding(5.dp),
@@ -96,7 +121,7 @@ fun LibroItem(libro: BookItem, onClick: () -> Unit) {
                 contentDescription = "Portada del libro ${libro.volumeInfo.title}",
                 modifier = Modifier
                     // Dale un tamaño fijo a la imagen
-                    .size(width = 100.dp, height =100.dp)
+                    .size(width = 100.dp, height = 100.dp)
                     .clip(RoundedCornerShape(8.dp)),
                 // Escala la imagen para que llene el espacio sin deformarse
                 contentScale = ContentScale.Crop

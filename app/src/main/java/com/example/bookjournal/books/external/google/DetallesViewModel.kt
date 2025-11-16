@@ -10,7 +10,7 @@ import kotlinx.coroutines.flow.asStateFlow
 import kotlinx.coroutines.launch
 
 class DetallesViewModel(val libroRepository: LibroRepositorio) : ViewModel() {
-    var libro: BookItem? = null;
+    var libro: Libro? = null;
     private var _addingBook = MutableStateFlow(false);
     val addingBook = _addingBook.asStateFlow()
 
@@ -19,8 +19,8 @@ class DetallesViewModel(val libroRepository: LibroRepositorio) : ViewModel() {
         this._addingBook.value = addingBook
     }
 
-    fun selectedBook(bookItem: BookItem) {
-        libro = bookItem
+    fun selectedBook(libroItem: Libro) {
+        libro = libroItem
     }
 
     fun bookItemToLibro(bookItem: BookItem, estado: Estatus): Libro {
@@ -47,19 +47,19 @@ class DetallesViewModel(val libroRepository: LibroRepositorio) : ViewModel() {
 
     fun marcarLeyendo() {
         viewModelScope.launch {
-            libroRepository.insertLibro(bookItemToLibro(libro!!, Estatus.LEYENDO))
+            libroRepository.insertLibro(libro!!.copy(estatus = Estatus.LEYENDO))
         }
     }
 
     fun marcarLeido() {
         viewModelScope.launch {
-            libroRepository.insertLibro(bookItemToLibro(libro!!, Estatus.LEIDO))
+            libroRepository.insertLibro(libro!!.copy(estatus = Estatus.LEIDO))
         }
     }
 
     fun marcarPendiente() {
         viewModelScope.launch {
-            libroRepository.insertLibro(bookItemToLibro(libro!!, Estatus.PENDIENTE))
+            libroRepository.insertLibro(libro!!.copy(estatus =Estatus.PENDIENTE))
         }
     }
 

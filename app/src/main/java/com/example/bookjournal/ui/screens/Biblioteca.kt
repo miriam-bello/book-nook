@@ -1,5 +1,6 @@
 package com.example.bookjournal.ui.screens
 
+import androidx.compose.foundation.clickable
 import androidx.compose.foundation.layout.Arrangement
 import androidx.compose.foundation.layout.Column
 import androidx.compose.foundation.layout.PaddingValues
@@ -21,12 +22,15 @@ import androidx.compose.material.icons.filled.Info
 import androidx.compose.material.icons.filled.Menu
 import androidx.compose.material.icons.filled.Star
 import androidx.compose.material3.Card
+import androidx.compose.material3.CardDefaults
 import androidx.compose.material3.Icon
 import androidx.compose.material3.IconButton
 import androidx.compose.material3.MaterialTheme
 import androidx.compose.material3.Text
 import androidx.compose.material3.TextField
+import androidx.compose.material3.TextFieldDefaults
 import androidx.compose.runtime.Composable
+import androidx.compose.runtime.LaunchedEffect
 import androidx.compose.runtime.getValue
 import androidx.compose.runtime.mutableStateOf
 import androidx.compose.runtime.remember
@@ -42,6 +46,7 @@ import androidx.compose.ui.unit.dp
 import androidx.navigation.NavHostController
 import coil.compose.AsyncImage
 import com.example.bookjournal.books.external.google.BibliotecaViewModel
+import com.example.bookjournal.books.external.google.DetallesViewModel
 import com.example.bookjournal.books.model.Libro
 import com.example.bookjournal.books.persistencia.LibroRepositorio
 
@@ -49,14 +54,23 @@ import com.example.bookjournal.books.persistencia.LibroRepositorio
 fun PantallaBiblioteca(
     modifier: Modifier,
     navController: NavHostController,
-    bibliotecaViewModel: BibliotecaViewModel
+    bibliotecaViewModel: BibliotecaViewModel,
+    detallesViewModel: DetallesViewModel
 ) {
-    var searchText by remember { mutableStateOf("") }
-    // Listas de ejemplo para cada categoría
-    var librosList by remember { mutableStateOf(emptyList<Libro>()) }
+    // Inicializar la biblioteca
+    LaunchedEffect(Unit) {
+        bibliotecaViewModel.inicializarBiblioteca()
+    }
 
-    // Inicializar la biblioteca by mutableStateOf(emptyList())
-    bibliotecaViewModel.inicializarBiblioteca()
+    var searchText by remember { mutableStateOf("") }
+
+    var listaMostrada by remember { mutableStateOf("Leyendo") }
+    val librosList = when (listaMostrada) {
+        "Leidos" -> bibliotecaViewModel.leidosList
+        "Pendientes" -> bibliotecaViewModel.pendientesList
+        else -> bibliotecaViewModel.leyendoList
+    }
+
 
     // LazyVerticalGrid para mostrar los libros en una cuadrícula
     LazyVerticalGrid(
@@ -74,7 +88,22 @@ fun PantallaBiblioteca(
                 value = searchText,
                 onValueChange = { searchText = it },
                 label = { Text("Buscar libros en tu biblioteca...") },
-                modifier = Modifier.fillMaxWidth()
+                modifier = Modifier.fillMaxWidth(),
+                colors = TextFieldDefaults.colors(
+                    // Color del contenedor (fondo) cuando está enfocado
+                    focusedContainerColor = MaterialTheme.colorScheme.surface,
+                    // Color del contenedor cuando no está enfocado
+                    unfocusedContainerColor = MaterialTheme.colorScheme.surface,
+                    // Color del texto
+                    focusedTextColor = MaterialTheme.colorScheme.onSurface,
+                    unfocusedTextColor = MaterialTheme.colorScheme.onSurfaceVariant,
+                    // Color de la línea inferior (indicador) cuando está enfocado
+                    focusedIndicatorColor = MaterialTheme.colorScheme.primary,
+                    // Color de la línea inferior cuando no está enfocado
+                    unfocusedIndicatorColor = MaterialTheme.colorScheme.outline,
+                    // Color del cursor
+                    cursorColor = MaterialTheme.colorScheme.primary
+                )
             )
         }
 
@@ -86,23 +115,11 @@ fun PantallaBiblioteca(
                     .padding(vertical = 16.dp),
                 horizontalArrangement = Arrangement.SpaceAround
             ) {
-                //Boton libros leidos
-                IconButton(onClick = {
-                    librosList = bibliotecaViewModel.leidosList
-                println(librosList)
-
-                }) {
-                    Icon(
-                        imageVector = Icons.Filled.Check,
-                        contentDescription = "Leídos",
-                    )
-                }
 
                 //Boton libros leyendo
                 IconButton(onClick = {
-                    librosList = bibliotecaViewModel.leyendoList
-                    println(librosList)
-
+                    listaMostrada = "Leyendo"
+                    // librosList = bibliotecaViewModel.leyendoList
                 }) {
                     Icon(
                         imageVector = Icons.Filled.Menu,
@@ -110,36 +127,53 @@ fun PantallaBiblioteca(
                     )
                 }
 
+
                 //Boton libros pendientes
                 IconButton(onClick = {
-                    librosList = bibliotecaViewModel.pendientesList
-                    println(librosList)
-
+                    listaMostrada = "Pendientes"
+                    //   librosList = bibliotecaViewModel.pendientesList
                 }) {
                     Icon(
                         imageVector = Icons.Filled.Info,
-                        contentDescription = "pendientes",
+                        contentDescription = "Pendientes",
                     )
                 }
 
+                //Boton libros leidos
+                IconButton(onClick = {
+                    listaMostrada = "Leidos"
+                }) {
+                    Icon(
+                        imageVector = Icons.Filled.Check,
+                        contentDescription = "Leídos",
+                    )
+                }
             }
         }
 
         // Aquí empieza la lista de libros en la cuadrícula
         items(librosList) { libro ->
-            BookItem(libro = libro)
+            BookItem(libro = libro, onClick = {
+                navController.navigate("Detalles")
+                detallesViewModel.selectedBook(libro)
+            })
         }
     }
 }
 
 // Composable reutilizable para cada libro, adaptado para la cuadrícula
 @Composable
-fun BookItem(libro: Libro) {
-    Card {
+fun BookItem(libro: Libro, onClick: () -> Unit) {
+    Card(
+        modifier = Modifier.clickable(onClick = onClick), colors = CardDefaults.cardColors(
+            containerColor = MaterialTheme.colorScheme.surfaceVariant,
+        )
+    ) {
         Column(
             modifier = Modifier.padding(8.dp),
-            horizontalAlignment = Alignment.CenterHorizontally
-        ) {
+            horizontalAlignment = Alignment.CenterHorizontally,
+
+            ) {
             AsyncImage(
                 model = libro.cover?.smallThumbnail?.replace("http://", "https://"),
                 contentDescription = "Portada de ${libro.titulo}",

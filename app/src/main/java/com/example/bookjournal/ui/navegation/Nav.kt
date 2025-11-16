@@ -39,7 +39,7 @@ fun AppNavHost(
                 estadoGlobalViewModel.pantallaActual(destination)
                when (destination) {
                    Destination.BUSQUEDA -> PantallaBusqueda(modifier,navController, busquedaViewModel, detallesViewModel)
-                   Destination.BIBLIOTECA -> PantallaBiblioteca(modifier,navController, bibliotecaViewModel)
+                   Destination.BIBLIOTECA -> PantallaBiblioteca(modifier,navController, bibliotecaViewModel, detallesViewModel)
                    Destination.PERFIL -> PantallaPerfil(modifier,navController)
                    Destination.DETALLES -> PantallaDetalles(modifier,navController, detallesViewModel)
                }

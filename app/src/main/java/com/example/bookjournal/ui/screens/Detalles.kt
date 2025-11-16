@@ -32,7 +32,7 @@ fun PantallaDetalles(
     navController: NavHostController,
     detallesViewModel: DetallesViewModel
 ) {
-    val bookInfo = detallesViewModel.libro?.volumeInfo
+    val bookInfo = detallesViewModel.libro
     Column(
         modifier = modifier
             .fillMaxSize()
@@ -47,8 +47,8 @@ fun PantallaDetalles(
         ) {
             // Portada del libro
             AsyncImage(
-                model = bookInfo?.imageLinks?.thumbnail?.replace("http://", "https://"),
-                contentDescription = "Portada de ${bookInfo?.title}",
+                model = bookInfo?.cover?.thumbnail?.replace("http://", "https://"),
+                contentDescription = "Portada de ${bookInfo?.titulo}",
                 modifier = Modifier
                     .size(width = 100.dp, height = 100.dp)
                     .clip(RoundedCornerShape(8.dp)),
@@ -58,16 +58,16 @@ fun PantallaDetalles(
             Column(modifier = Modifier.weight(1f)) {
                 // Título
                 Text(
-                    text = bookInfo?.title ?: "Sin titulo",
+                    text = bookInfo?.titulo ?: "Sin titulo",
                     style = MaterialTheme.typography.headlineSmall,
                     fontWeight = FontWeight.Bold
                 )
 
                 // Autores
-                if (!bookInfo?.authors.isNullOrEmpty()) {
+                if (!bookInfo?.autor.isNullOrEmpty()) {
                     Spacer(modifier = Modifier.height(4.dp))
                     Text(
-                        text = "por ${bookInfo.authors.joinToString(", ")}",
+                        text = "por ${bookInfo.autor.joinToString(", ")}",
                         style = MaterialTheme.typography.titleMedium,
                         fontStyle = FontStyle.Italic
                     )
@@ -77,9 +77,9 @@ fun PantallaDetalles(
         Spacer(modifier = Modifier.height(16.dp))
 
         // Descripción
-        if (!bookInfo?.description.isNullOrBlank()) {
+        if (!bookInfo?.sinopsis.isNullOrBlank()) {
             Text(
-                text = bookInfo.description,
+                text = bookInfo.sinopsis,
                 style = MaterialTheme.typography.bodyLarge
             )
             Spacer(modifier = Modifier.height(24.dp))
