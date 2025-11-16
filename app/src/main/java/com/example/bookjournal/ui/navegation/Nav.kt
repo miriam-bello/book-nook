@@ -45,7 +45,7 @@ fun AppNavHost(
                    Destination.BIBLIOTECA -> PantallaBiblioteca(modifier,navController, bibliotecaViewModel, detallesViewModel)
                    Destination.PERFIL -> PantallaPerfil(modifier,navController, perfilViewModel)
                    Destination.DETALLES -> PantallaDetalles(modifier,navController, detallesViewModel)
-                   Destination.REVIEW -> PantallaReview(modifier,navController)
+                   Destination.REVIEW -> PantallaReview(modifier,navController, detallesViewModel)
                }
             }
         }

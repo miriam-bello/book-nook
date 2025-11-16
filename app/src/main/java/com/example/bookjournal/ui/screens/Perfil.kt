@@ -9,32 +9,35 @@ import androidx.compose.foundation.layout.fillMaxWidth
 import androidx.compose.foundation.layout.height
 import androidx.compose.foundation.layout.padding
 import androidx.compose.foundation.layout.size
-import androidx.compose.foundation.layout.width
 import androidx.compose.foundation.lazy.LazyColumn
 import androidx.compose.foundation.lazy.LazyRow
 import androidx.compose.foundation.lazy.items
 import androidx.compose.foundation.shape.RoundedCornerShape
+import androidx.compose.material.icons.Icons
+import androidx.compose.material.icons.filled.Favorite
+import androidx.compose.material.icons.filled.Star
+import androidx.compose.material.icons.outlined.FavoriteBorder
+import androidx.compose.material.icons.outlined.Star
 import androidx.compose.material3.Card
 import androidx.compose.material3.CardDefaults
+import androidx.compose.material3.Icon
 import androidx.compose.material3.MaterialTheme
 import androidx.compose.material3.Text
 import androidx.compose.runtime.Composable
 import androidx.compose.runtime.LaunchedEffect
-import androidx.compose.runtime.getValue
-import androidx.compose.runtime.mutableStateOf
-import androidx.compose.runtime.remember
-import androidx.compose.runtime.setValue
 import androidx.compose.ui.Alignment
 import androidx.compose.ui.Modifier
 import androidx.compose.ui.draw.clip
+import androidx.compose.ui.graphics.Color
 import androidx.compose.ui.layout.ContentScale
+import androidx.compose.ui.text.font.FontWeight
 import androidx.compose.ui.text.style.TextAlign
 import androidx.compose.ui.text.style.TextOverflow
 import androidx.compose.ui.unit.dp
-import androidx.lifecycle.compose.collectAsStateWithLifecycle
 import androidx.navigation.NavHostController
 import coil.compose.AsyncImage
 import com.example.bookjournal.books.external.google.PerfilViewModel
+import com.example.bookjournal.books.model.Libro
 
 @Composable
 fun PantallaPerfil(
@@ -42,8 +45,9 @@ fun PantallaPerfil(
     navController: NavHostController,
     perfilViewModel: PerfilViewModel
 ) {
-    val reviewsList = List(10) { "Review $it" }
     val librosLeyendo = perfilViewModel.leyendoList
+    val librosReview = perfilViewModel.reviewsList
+    val librosFavorito = perfilViewModel.favoritoList
 
     LaunchedEffect(Unit) {
         perfilViewModel.inicializarPerfil()
@@ -51,19 +55,30 @@ fun PantallaPerfil(
 
     LazyColumn(
         modifier = modifier.padding(top = 32.dp),
-        contentPadding = PaddingValues(bottom = 16.dp), // Padding en la parte inferior
+        contentPadding = PaddingValues(bottom = 16.dp),
         horizontalAlignment = Alignment.CenterHorizontally,
         verticalArrangement = Arrangement.spacedBy(16.dp)
     ) {
         //-----------------favoritos-----------------
         item {
             Text(
-                text = "Favoritos",
+                text = "Tus Libros Favoritos",
+                style = MaterialTheme.typography.headlineSmall,
                 textAlign = TextAlign.Center,
             )
-            // Aquí iría una LazyRow con los libros favoritos
         }
 
+        if (librosFavorito.isEmpty()) {
+            item {
+                Text(
+                    text = "Aún no has marcado ningún libro como favorito.",
+                    modifier = Modifier.padding(16.dp)
+                )
+            }
+        } else
+            items(librosFavorito) { libro ->
+                LibroFavoritoItem(libro, {})
+            }
 
         //-----------------Cuenteo-----------------
         item {
@@ -109,9 +124,8 @@ fun PantallaPerfil(
                         model = primerLibro.cover?.thumbnail?.replace("http://", "https://"),
                         contentDescription = "Portada del libro actualmente leyendo",
                         modifier = Modifier.fillMaxWidth(),
-                        contentScale = ContentScale.Crop,
-
-                        )
+                        contentScale = ContentScale.Crop
+                    )
                     Text(
                         text = primerLibro.titulo,
                         textAlign = TextAlign.Center,
@@ -134,14 +148,22 @@ fun PantallaPerfil(
             )
         }
 
-        // --- Fila Horizontal de Reviews ---
         item {
-            LazyRow(
-                horizontalArrangement = Arrangement.spacedBy(12.dp),
-                contentPadding = PaddingValues(horizontal = 16.dp)
-            ) {
-                items(reviewsList) { bookTitle ->
-                    BookRowItem(bookTitle = bookTitle)
+            // Comprueba si la lista está vacía para mostrar un mensaje
+            if (librosReview.isEmpty()) {
+                Text(
+                    text = "Aún no has escrito ninguna reseña.",
+                    modifier = Modifier.padding(16.dp)
+                )
+            } else {
+                LazyRow(
+                    horizontalArrangement = Arrangement.spacedBy(12.dp),
+                    contentPadding = PaddingValues(horizontal = 16.dp)
+                ) {
+                    items(librosReview) { libro ->
+                        // Llama a un composable reutilizable para mostrar cada libro
+                        BookRowItem(libro)
+                    }
                 }
             }
         }
@@ -149,27 +171,94 @@ fun PantallaPerfil(
 }
 
 @Composable
-fun BookRowItem(bookTitle: String) {
+fun BookRowItem(libro: Libro) {
     Card(
-        modifier = Modifier.size(width = 150.dp, height = 150.dp),
+        modifier = Modifier.size(width = 150.dp, height = 220.dp),
         elevation = CardDefaults.cardElevation(defaultElevation = 2.dp)
-
     ) {
         Column(
             horizontalAlignment = Alignment.CenterHorizontally
         ) {
             AsyncImage(
-                model = "https://covers.openlibrary.org/b/id/8265091-L.jpg", // URL de ejemplo
-                contentDescription = "Portada de $bookTitle",
+                model = libro.cover?.thumbnail?.replace("http://", "https://"),
+                contentDescription = "Portada de ${libro.titulo}",
                 modifier = Modifier
-                    .fillMaxWidth(),
+                    .fillMaxWidth()
+                    .height(50.dp),
                 contentScale = ContentScale.Crop
             )
-
+            Spacer(modifier = Modifier.height(8.dp))
             Text(
-                text = bookTitle,
+                text = libro.titulo,
                 textAlign = TextAlign.Center,
+                fontWeight = FontWeight.Bold,
+                modifier = Modifier.padding(horizontal = 8.dp),
+                maxLines = 2,
+                overflow = TextOverflow.Ellipsis
             )
+            Spacer(modifier = Modifier.height(8.dp))
+            Row(horizontalArrangement = Arrangement.Center) {
+                // 2. Itera 5 veces, una por cada estrella
+                (1..5).forEach { index ->
+                    // 3. Decide qué icono mostrar
+                    val icon = if (index <= (libro.valoracion ?: 0)) {
+                        // Si el índice es <= a la puntuación, estrella llena
+                        Icons.Filled.Favorite
+                    } else {
+                        // Si no, estrella con borde (vacía)
+                        Icons.Outlined.FavoriteBorder // Necesitarás importar este
+                    }
+                    Icon(
+                        imageVector = icon,
+                        contentDescription = "Estrella $index",
+                        // 4. Dale un color y tamaño
+                        tint = Color(0xFFFFD700), // Color dorado para las estrellas
+                        modifier = Modifier.size(16.dp) // Tamaño pequeño para que quepa bien
+                    )
+                }
+            }
+            Spacer(modifier = Modifier.height(8.dp))
+            Text(
+                text = libro.resenha.toString(),
+                textAlign = TextAlign.Start,
+                modifier = Modifier.padding(horizontal = 8.dp),
+                maxLines = 3,
+                overflow = TextOverflow.Ellipsis
+            )
+
+        }
+    }
+}
+
+// --- CORRECCIÓN 3: NUEVO COMPOSABLE PARA UN DISEÑO ATRACTIVO ---
+@Composable
+fun LibroFavoritoItem(libro: Libro, onClick: () -> Unit) {
+    Card(
+        modifier = Modifier
+            .fillMaxWidth()
+            .padding(horizontal = 16.dp), // Añade espacio a los lados
+        onClick = onClick,
+        elevation = CardDefaults.cardElevation(defaultElevation = 2.dp),
+        colors = CardDefaults.cardColors(containerColor = MaterialTheme.colorScheme.surfaceVariant)
+    ) {
+        Row(
+            verticalAlignment = Alignment.CenterVertically,
+            modifier = Modifier.padding(12.dp) // Padding interno de la tarjeta
+        ) {
+            Column(
+                modifier = Modifier
+                    .weight(1f)
+                    .padding(start = 16.dp)
+            ) {
+                Text(
+                    text = libro.titulo,
+                    fontWeight = FontWeight.Bold,
+                    style = MaterialTheme.typography.titleMedium,
+                    maxLines = 1,
+                    overflow = TextOverflow.Ellipsis
+                )
+
+            }
         }
     }
 }

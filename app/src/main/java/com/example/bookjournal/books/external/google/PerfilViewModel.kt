@@ -15,14 +15,19 @@ class PerfilViewModel(val libroRepositorio: LibroRepositorio) : ViewModel() {
         private set
     var leidosList: List<Libro> by mutableStateOf(emptyList())
         private set
+    var reviewsList: List<Libro> by mutableStateOf(emptyList())
+        private set
+    var favoritoList: List<Libro> by mutableStateOf(emptyList())
+        private set
 
     fun inicializarPerfil() {
         viewModelScope.launch {
             libroRepositorio.getLibros().collect { listaCompletaDeLibros ->
                 leyendoList = listaCompletaDeLibros.filter { it.estatus.equals(Estatus.LEYENDO) }
                 leidosList = listaCompletaDeLibros.filter { it.estatus == Estatus.LEIDO }
+                reviewsList = listaCompletaDeLibros.filter { it.valoracion != null }
+                favoritoList = listaCompletaDeLibros.filter { it.esFavorito == true }
             }
         }
     }
-
 }

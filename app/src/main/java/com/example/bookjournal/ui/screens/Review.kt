@@ -18,6 +18,7 @@ import androidx.compose.material.icons.filled.Favorite
 import androidx.compose.material.icons.filled.FavoriteBorder
 import androidx.compose.material.icons.filled.Star
 import androidx.compose.material3.Button
+import androidx.compose.material3.ButtonDefaults
 import androidx.compose.material3.Icon
 import androidx.compose.material3.IconButton
 import androidx.compose.material3.MaterialTheme
@@ -40,12 +41,14 @@ import androidx.compose.ui.unit.dp
 import androidx.navigation.NavHostController
 import androidx.navigation.compose.rememberNavController
 import coil.compose.AsyncImage
+import com.example.bookjournal.books.external.google.DetallesViewModel
 import com.example.bookjournal.ui.theme.BookJournalTheme
 
 @Composable
 fun PantallaReview(
     modifier: Modifier,
-    navController: NavHostController
+    navController: NavHostController,
+    detallesViewModel: DetallesViewModel
 ) {
     var reviewText by remember { mutableStateOf("") } // Estado para el área de texto
     var rating by remember { mutableStateOf(0) } // Estado para la puntuación de estrellas
@@ -53,6 +56,7 @@ fun PantallaReview(
     var isFavorite by remember { mutableStateOf(false) } // Estado para el Switch
     var isRecomendado by remember { mutableStateOf(false) } // Estado para el Switch
 
+    val bookInfo = detallesViewModel.libro
 
     Column(
         modifier = modifier
@@ -69,7 +73,7 @@ fun PantallaReview(
         ) {
             // Portada del libro
             AsyncImage(
-                model = "https://covers.openlibrary.org/b/id/8265091-L.jpg",
+                model = bookInfo?.cover?.thumbnail?.replace("http://", "https://"),
                 contentDescription = "Portada de libro",
                 modifier = Modifier
                     .size(width = 100.dp, height = 100.dp)
@@ -81,7 +85,7 @@ fun PantallaReview(
             Column(modifier = Modifier.weight(1f)) {
                 // Título
                 Text(
-                    text = "Titulo",
+                    text = bookInfo?.titulo ?: "Sin titulo",
                     style = MaterialTheme.typography.headlineSmall,
                     fontWeight = FontWeight.Bold
                 )
@@ -89,12 +93,20 @@ fun PantallaReview(
                 Spacer(modifier = Modifier.height(4.dp))
 
                 // Autor
-                Text(
-                    text = "autor "
-                )
-                Text(
-                    text = "genero "
-                )
+                if (!bookInfo?.genero.isNullOrEmpty()) {
+                    Text(
+                        // Une la lista de géneros en un solo String, separado por comas
+                        text = bookInfo?.autor?.joinToString(", ") ?: "Sin género",
+                    )
+                }
+
+                //Genero
+                if (!bookInfo?.genero.isNullOrEmpty()) {
+                    Text(
+                        // Une la lista de géneros en un solo String, separado por comas
+                        text = bookInfo?.genero?.joinToString(", ") ?: "Sin género",
+                    )
+                }
             }
 
         }
@@ -193,21 +205,26 @@ fun PantallaReview(
 
         // Botón de Guardar
         Button(
-            onClick = { /* TODO: Lógica para guardar la reseña */ },
-            modifier = Modifier.fillMaxWidth()
+            onClick = {
+                detallesViewModel.guardarReview(
+                    puntuacionEstrellas = rating,
+                    puntuacionSpicy = spicyRating,
+                    textoReseña = reviewText,
+                    esFavorito = isFavorite,
+                    esRecomendado = isRecomendado
+                )
+                navController.popBackStack()
+
+            },
+            modifier = Modifier.fillMaxWidth(),
+            colors = ButtonDefaults.buttonColors(
+                // 1. El color del fondo del botón
+                containerColor = MaterialTheme.colorScheme.onBackground,
+                // 2. El color del texto
+                contentColor = MaterialTheme.colorScheme.primary
+            )
         ) {
             Text("Guardar Reseña")
         }
-    }
-}
-
-@Preview(showBackground = true)
-@Composable
-fun PantallaReviewPreview() {
-    BookJournalTheme {
-        PantallaReview(
-            modifier = Modifier.fillMaxSize(),
-            navController = rememberNavController()
-        )
     }
 }

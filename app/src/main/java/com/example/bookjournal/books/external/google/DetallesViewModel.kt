@@ -35,7 +35,6 @@ class DetallesViewModel(val libroRepository: LibroRepositorio) : ViewModel() {
             valoracion = null,
             cover = bookItem.volumeInfo.imageLinks,
             idioma = bookItem.volumeInfo.language,
-            puntacion = null,
             spicy = null,
             resenha = null,
             esFavorito = null,
@@ -66,6 +65,34 @@ class DetallesViewModel(val libroRepository: LibroRepositorio) : ViewModel() {
         viewModelScope.launch {
             libroRepository.deleteLibro(libro!!)
         }
+    }
+
+    fun guardarReview(
+        puntuacionEstrellas: Int,
+        puntuacionSpicy: Int,
+        textoReseña: String,
+        esFavorito: Boolean,
+        esRecomendado: Boolean
+    ) {
+        if (libro == null) {
+            println("Error: No se puede guardar la reseña, el libro es nulo.")
+            return
+        }
+
+        val libroActualizado = libro!!.copy(
+            valoracion = puntuacionEstrellas,
+            spicy = puntuacionSpicy,
+            resenha = textoReseña,
+            esFavorito = esFavorito,
+            esRecomendado = esRecomendado,
+            //Si guardar una reseña implica que el libro ya está "Leído"
+            estatus = Estatus.LEIDO
+        )
+
+        viewModelScope.launch {
+            libroRepository.insertLibro(libroActualizado)
+        }
+
     }
 
 

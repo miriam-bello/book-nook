@@ -24,7 +24,6 @@ data class Libro(
     @Embedded
     val cover: ImageLink?,
     val idioma: String?,
-    val puntacion: Int?,
     val spicy: Int?,
     val resenha: String?,
     val esFavorito: Boolean?,
