@@ -11,11 +11,11 @@ interface LibroRepositorio {
 
 class LibroRepositorioImpl(private val dao: LibroDao) : LibroRepositorio {
     override fun getLibros(): Flow<List<Libro>> {
-        return dao.getLibro()
+        return dao.getLibros()
     }
 
     override suspend fun insertLibro(libro: Libro) {
-        dao.insertLibro(libro)
+        dao.upsertLibro(libro)
     }
 
     override suspend fun deleteLibro(libro: Libro) {

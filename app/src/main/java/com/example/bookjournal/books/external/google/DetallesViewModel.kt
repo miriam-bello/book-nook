@@ -48,7 +48,6 @@ class DetallesViewModel(val libroRepository: LibroRepositorio) : ViewModel() {
     fun marcarLeyendo() {
         viewModelScope.launch {
             libroRepository.insertLibro(bookItemToLibro(libro!!, Estatus.LEYENDO))
-            print("marcando libro como leido")
         }
     }
 

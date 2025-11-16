@@ -2,14 +2,17 @@ package com.example.bookjournal.books.model
 
 import androidx.room.Embedded
 import androidx.room.Entity
+import androidx.room.Index
 import androidx.room.PrimaryKey
 import androidx.room.TypeConverter
 import com.example.bookjournal.books.external.google.ImageLink
-@Entity
+@Entity(
+    indices = [Index(value = ["googleId"], unique = true)]
+)
 data class Libro(
     @PrimaryKey(autoGenerate = true)
     val id: Long? = null,
-    val googleId: String,
+    val googleId: String?,
     val titulo: String,
     val autor: List<String>?,
     val sinopsis: String?,
