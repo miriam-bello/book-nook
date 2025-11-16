@@ -19,6 +19,11 @@ import androidx.compose.material3.CardDefaults
 import androidx.compose.material3.MaterialTheme
 import androidx.compose.material3.Text
 import androidx.compose.runtime.Composable
+import androidx.compose.runtime.LaunchedEffect
+import androidx.compose.runtime.getValue
+import androidx.compose.runtime.mutableStateOf
+import androidx.compose.runtime.remember
+import androidx.compose.runtime.setValue
 import androidx.compose.ui.Alignment
 import androidx.compose.ui.Modifier
 import androidx.compose.ui.draw.clip
@@ -26,15 +31,23 @@ import androidx.compose.ui.layout.ContentScale
 import androidx.compose.ui.text.style.TextAlign
 import androidx.compose.ui.text.style.TextOverflow
 import androidx.compose.ui.unit.dp
+import androidx.lifecycle.compose.collectAsStateWithLifecycle
 import androidx.navigation.NavHostController
 import coil.compose.AsyncImage
+import com.example.bookjournal.books.external.google.PerfilViewModel
 
 @Composable
 fun PantallaPerfil(
     modifier: Modifier,
-    navController: NavHostController
+    navController: NavHostController,
+    perfilViewModel: PerfilViewModel
 ) {
-    val proximasList = List(5) { "Próxima Lectura $it" }
+    val reviewsList = List(10) { "Review $it" }
+    val librosLeyendo = perfilViewModel.leyendoList
+
+    LaunchedEffect(Unit) {
+        perfilViewModel.inicializarPerfil()
+    }
 
     LazyColumn(
         modifier = modifier.padding(top = 32.dp),
@@ -54,15 +67,17 @@ fun PantallaPerfil(
 
         //-----------------Cuenteo-----------------
         item {
-            Column(modifier = Modifier.padding(8.dp),
-                horizontalAlignment = Alignment.CenterHorizontally) {
+            Column(
+                modifier = Modifier.padding(8.dp),
+                horizontalAlignment = Alignment.CenterHorizontally
+            ) {
                 Text(
                     text = "Libros leidos:",
                     style = MaterialTheme.typography.headlineLarge
                 )
 
                 Text(
-                    text = "0", //cambiar por variable
+                    text = perfilViewModel.leidosList.size.toString(),
                     style = MaterialTheme.typography.displayLarge
                 )
             }
@@ -76,28 +91,39 @@ fun PantallaPerfil(
                 textAlign = TextAlign.Center,
             )
             Spacer(modifier = Modifier.height(8.dp))
-            Card(
-                modifier = Modifier.size(width = 150.dp, height = 150.dp), // Tamaño fijo
-                onClick = { },
-                elevation = CardDefaults.cardElevation(defaultElevation = 4.dp),
-                colors = CardDefaults.cardColors(
-                    containerColor = MaterialTheme.colorScheme.surfaceVariant,
-                )
 
-            ) {
-                AsyncImage(
-                    model = "https://covers.openlibrary.org/b/id/8265091-L.jpg", // URL de ejemplo
-                    contentDescription = "Portada del libro actualmente leyendo",
-                    modifier = Modifier.fillMaxWidth(), // Rellena la tarjeta
-                    contentScale = ContentScale.Crop,
+            if (librosLeyendo.isNotEmpty()) {
 
-                )
+                val primerLibro = librosLeyendo.first()
+
+                Card(
+                    modifier = Modifier.size(width = 150.dp, height = 150.dp), // Tamaño fijo
+                    onClick = { },
+                    elevation = CardDefaults.cardElevation(defaultElevation = 4.dp),
+                    colors = CardDefaults.cardColors(
+                        containerColor = MaterialTheme.colorScheme.surfaceVariant,
+                    )
+
+                ) {
+                    AsyncImage(
+                        model = primerLibro.cover?.thumbnail?.replace("http://", "https://"),
+                        contentDescription = "Portada del libro actualmente leyendo",
+                        modifier = Modifier.fillMaxWidth(),
+                        contentScale = ContentScale.Crop,
+
+                        )
+                    Text(
+                        text = primerLibro.titulo,
+                        textAlign = TextAlign.Center,
+                    )
+                }
+            } else {
                 Text(
-                    text = "Titulo",
-                    textAlign = TextAlign.Center,
+                    text = "No estás leyendo ningún libro"
                 )
             }
         }
+
 
         //-----------------Reviews-----------------
         item {
@@ -108,13 +134,13 @@ fun PantallaPerfil(
             )
         }
 
-        // --- Fila Horizontal de Próximas Lecturas ---
+        // --- Fila Horizontal de Reviews ---
         item {
             LazyRow(
                 horizontalArrangement = Arrangement.spacedBy(12.dp),
                 contentPadding = PaddingValues(horizontal = 16.dp)
             ) {
-                items(proximasList) { bookTitle ->
+                items(reviewsList) { bookTitle ->
                     BookRowItem(bookTitle = bookTitle)
                 }
             }

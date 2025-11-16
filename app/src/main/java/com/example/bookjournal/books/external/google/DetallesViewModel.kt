@@ -14,7 +14,6 @@ class DetallesViewModel(val libroRepository: LibroRepositorio) : ViewModel() {
     private var _addingBook = MutableStateFlow(false);
     val addingBook = _addingBook.asStateFlow()
 
-
     fun addingBook(addingBook: Boolean) {
         this._addingBook.value = addingBook
     }
@@ -59,8 +58,15 @@ class DetallesViewModel(val libroRepository: LibroRepositorio) : ViewModel() {
 
     fun marcarPendiente() {
         viewModelScope.launch {
-            libroRepository.insertLibro(libro!!.copy(estatus =Estatus.PENDIENTE))
+            libroRepository.insertLibro(libro!!.copy(estatus = Estatus.PENDIENTE))
         }
     }
+
+    fun borrarLibro() {
+        viewModelScope.launch {
+            libroRepository.deleteLibro(libro!!)
+        }
+    }
+
 
 }

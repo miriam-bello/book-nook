@@ -7,6 +7,7 @@ import androidx.activity.ComponentActivity
 import androidx.activity.compose.setContent
 import androidx.activity.enableEdgeToEdge
 import androidx.compose.foundation.clickable
+import androidx.compose.foundation.layout.Arrangement
 import androidx.compose.foundation.layout.Column
 import androidx.compose.foundation.layout.Row
 import androidx.compose.foundation.layout.fillMaxSize
@@ -15,6 +16,8 @@ import androidx.compose.foundation.layout.padding
 import androidx.compose.foundation.layout.wrapContentSize
 import androidx.compose.material.icons.Icons
 import androidx.compose.material.icons.filled.Add
+import androidx.compose.material.icons.filled.Create
+import androidx.compose.material.icons.filled.Delete
 import androidx.compose.material3.AlertDialog
 import androidx.compose.material3.Checkbox
 import androidx.compose.material3.FloatingActionButton
@@ -48,6 +51,7 @@ import com.example.bookjournal.books.external.google.BibliotecaViewModel
 import com.example.bookjournal.books.external.google.BusquedaViewModel
 import com.example.bookjournal.books.external.google.DetallesViewModel
 import com.example.bookjournal.books.external.google.EstadoGlobalViewModel
+import com.example.bookjournal.books.external.google.PerfilViewModel
 import com.example.bookjournal.books.model.Estatus
 import com.example.bookjournal.books.persistencia.AppContainer
 import com.example.bookjournal.ui.navegation.AppNavHost
@@ -65,6 +69,8 @@ class MainActivity : ComponentActivity() {
             BookJournalTheme {
                 val navController = rememberNavController()
                 val busquedaViewModel: BusquedaViewModel = viewModel()
+                val perfilViewModel: PerfilViewModel =
+                    PerfilViewModel(appContainer.provideLibroRepositorio())
                 val bibliotecaViewModel: BibliotecaViewModel =
                     BibliotecaViewModel(appContainer.provideLibroRepositorio())
                 val detallesViewModel: DetallesViewModel =
@@ -74,13 +80,15 @@ class MainActivity : ComponentActivity() {
                 var selectedDestination by rememberSaveable { mutableIntStateOf(startDestination.ordinal) }
                 var checked by remember { mutableStateOf(true) }
                 var estadoSeleccionado by remember { mutableStateOf(Estatus.PENDIENTE) }
+                var mostrandoDialogoBorrado by rememberSaveable { mutableStateOf(false) }
+
 
                 Scaffold(
                     bottomBar = {
                         NavigationBar(
                             windowInsets = NavigationBarDefaults.windowInsets,
-                            containerColor = MaterialTheme.colorScheme.primary
-                            , contentColor = MaterialTheme.colorScheme.primary
+                            containerColor = MaterialTheme.colorScheme.primary,
+                            contentColor = MaterialTheme.colorScheme.primary
                         ) {
                             Destination.entries.filter { entry ->
                                 entry == Destination.BIBLIOTECA
@@ -109,27 +117,59 @@ class MainActivity : ComponentActivity() {
                         val pantallaActual by estadoGlobalViewModel.pantalla.collectAsState()
                         //no mostrar el boton en otras pantallas
                         if (pantallaActual == Destination.DETALLES) {
-                            FloatingActionButton(
-                                onClick = {
-                                    detallesViewModel.addingBook(true)
-                                },containerColor = MaterialTheme.colorScheme.onBackground,
+                            Column(verticalArrangement = Arrangement.spacedBy(16.dp)) {
 
-                                // 2. Color del contenido (el ícono '+' en este caso)
-                                contentColor = MaterialTheme.colorScheme.primary
+                                //navega a la pantalla de review
+                                FloatingActionButton(
+                                    onClick = {
+                                        navController.navigate(Destination.REVIEW.route)
+                                    }, containerColor = MaterialTheme.colorScheme.inverseOnSurface
 
-                            ) {
-                                Icon(
-                                    imageVector = Icons.Default.Add,
-                                    contentDescription = "Añadir libro a la biblioteca"
-                                )
+                                ) {
+                                    Icon(
+                                        imageVector = Icons.Default.Create,
+                                        contentDescription = "Review libro a la biblioteca"
+                                    )
+                                }
+
+                                //Añadir a categoria
+                                FloatingActionButton(
+                                    onClick = {
+                                        detallesViewModel.addingBook(true)
+                                    }, containerColor = MaterialTheme.colorScheme.onBackground,
+
+                                    // 2. Color del contenido (el ícono '+' en este caso)
+                                    contentColor = MaterialTheme.colorScheme.primary
+
+                                ) {
+                                    Icon(
+                                        imageVector = Icons.Default.Add,
+                                        contentDescription = "Añadir libro a la biblioteca"
+                                    )
+                                }
+
+                                //Borrar de la biblioteca
+                                FloatingActionButton(
+                                    onClick = {
+                                        // detallesViewModel.borrarLibro()
+                                        //abrir un pop up y que pregunte
+                                        mostrandoDialogoBorrado = true
+                                    }, containerColor = MaterialTheme.colorScheme.error
+
+                                ) {
+                                    Icon(
+                                        imageVector = Icons.Default.Delete,
+                                        contentDescription = "Borrar libro a la biblioteca"
+                                    )
+                                }
                             }
                         }
 
                     }
                 ) { contentPadding ->
                     val addingBook by detallesViewModel.addingBook.collectAsState()
-                    println("addingbook: " + addingBook)
 
+                    //dialogo añadir
                     if (addingBook) {
                         AlertDialog(
                             onDismissRequest = {
@@ -155,7 +195,8 @@ class MainActivity : ComponentActivity() {
                                             RadioButton(
                                                 selected = (estado == estadoSeleccionado),
                                                 onClick = { estadoSeleccionado = estado },
-                                                colors = RadioButtonDefaults.colors(unselectedColor = MaterialTheme.colorScheme.primary
+                                                colors = RadioButtonDefaults.colors(
+                                                    unselectedColor = MaterialTheme.colorScheme.primary
                                                 )
                                             )
                                             Text(
@@ -209,6 +250,37 @@ class MainActivity : ComponentActivity() {
                             textContentColor = MaterialTheme.colorScheme.primary
                         )
                     }
+                    //Dialogo Borrado
+                    if (mostrandoDialogoBorrado) {
+
+                        AlertDialog(
+                            onDismissRequest = {
+                                mostrandoDialogoBorrado = false
+                            },
+                            title = { Text("Confirmar Borrado") },
+                            text = { Text("¿Estás seguro de que quieres borrar este libro de tu biblioteca?") },
+                            confirmButton = {
+                                TextButton(
+                                    onClick = {
+                                        detallesViewModel.borrarLibro()
+                                        mostrandoDialogoBorrado = false
+                                        navController.popBackStack()
+                                    }
+                                ) {
+                                    Text("Borrar", color = MaterialTheme.colorScheme.error)
+                                }
+                            },
+                            dismissButton = {
+                                TextButton(
+                                    onClick = {
+                                        mostrandoDialogoBorrado = false
+                                    }
+                                ) {
+                                    Text("Cancelar")
+                                }
+                            }
+                        )
+                    }
 
                     AppNavHost(
                         navController,
@@ -216,6 +288,7 @@ class MainActivity : ComponentActivity() {
                         detallesViewModel,
                         bibliotecaViewModel,
                         estadoGlobalViewModel,
+                        perfilViewModel,
                         startDestination,
                         modifier = Modifier
                             .padding(contentPadding)

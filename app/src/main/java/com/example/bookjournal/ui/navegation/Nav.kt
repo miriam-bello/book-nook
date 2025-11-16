@@ -15,10 +15,12 @@ import com.example.bookjournal.books.external.google.BibliotecaViewModel
 import com.example.bookjournal.books.external.google.BusquedaViewModel
 import com.example.bookjournal.books.external.google.DetallesViewModel
 import com.example.bookjournal.books.external.google.EstadoGlobalViewModel
+import com.example.bookjournal.books.external.google.PerfilViewModel
 import com.example.bookjournal.ui.screens.PantallaBiblioteca
 import com.example.bookjournal.ui.screens.PantallaBusqueda
 import com.example.bookjournal.ui.screens.PantallaDetalles
 import com.example.bookjournal.ui.screens.PantallaPerfil
+import com.example.bookjournal.ui.screens.PantallaReview
 
 @Composable
 fun AppNavHost(
@@ -27,6 +29,7 @@ fun AppNavHost(
     detallesViewModel: DetallesViewModel,
     bibliotecaViewModel: BibliotecaViewModel,
     estadoGlobalViewModel: EstadoGlobalViewModel,
+    perfilViewModel: PerfilViewModel,
     startDestination: Destination,
     modifier: Modifier = Modifier
 ) {
@@ -40,8 +43,9 @@ fun AppNavHost(
                when (destination) {
                    Destination.BUSQUEDA -> PantallaBusqueda(modifier,navController, busquedaViewModel, detallesViewModel)
                    Destination.BIBLIOTECA -> PantallaBiblioteca(modifier,navController, bibliotecaViewModel, detallesViewModel)
-                   Destination.PERFIL -> PantallaPerfil(modifier,navController)
+                   Destination.PERFIL -> PantallaPerfil(modifier,navController, perfilViewModel)
                    Destination.DETALLES -> PantallaDetalles(modifier,navController, detallesViewModel)
+                   Destination.REVIEW -> PantallaReview(modifier,navController)
                }
             }
         }
@@ -57,6 +61,6 @@ enum class Destination(
     BUSQUEDA("Busqueda", "Busqueda", Icons.Default.Home, "Busqueda"),
     BIBLIOTECA("Biblioteca", "Biblioteca", Icons.Default.Favorite, "Biblioteca"),
     PERFIL("Perfil", "Perfil", Icons.Default.AccountBox, "Perfil"),
-    DETALLES("Detalles", "Detalles", Icons.Default.AccountBox, "Detalles")
-
+    DETALLES("Detalles", "Detalles", Icons.Default.AccountBox, "Detalles"),
+    REVIEW("Review", "Review", Icons.Default.AccountBox, "Review")
 }
