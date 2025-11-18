@@ -119,11 +119,12 @@ fun PantallaBiblioteca(
                 //Boton libros leyendo
                 IconButton(onClick = {
                     listaMostrada = "Leyendo"
-                    // librosList = bibliotecaViewModel.leyendoList
                 }) {
                     Icon(
                         imageVector = Icons.Filled.Menu,
                         contentDescription = "Leyendo",
+                        tint = Color(0xFF723115)
+
                     )
                 }
 
@@ -131,11 +132,12 @@ fun PantallaBiblioteca(
                 //Boton libros pendientes
                 IconButton(onClick = {
                     listaMostrada = "Pendientes"
-                    //   librosList = bibliotecaViewModel.pendientesList
                 }) {
                     Icon(
                         imageVector = Icons.Filled.Info,
                         contentDescription = "Pendientes",
+                        tint = Color(0xFF723115)
+
                     )
                 }
 
@@ -146,6 +148,8 @@ fun PantallaBiblioteca(
                     Icon(
                         imageVector = Icons.Filled.Check,
                         contentDescription = "Leídos",
+                        tint = Color(0xFF723115)
+
                     )
                 }
             }

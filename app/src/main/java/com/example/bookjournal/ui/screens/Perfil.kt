@@ -84,7 +84,7 @@ fun PantallaPerfil(
         item {
             Column(
                 modifier = Modifier.padding(8.dp),
-                horizontalAlignment = Alignment.CenterHorizontally
+                horizontalAlignment = Alignment.CenterHorizontally,
             ) {
                 Text(
                     text = "Libros leidos:",
@@ -93,7 +93,8 @@ fun PantallaPerfil(
 
                 Text(
                     text = perfilViewModel.leidosList.size.toString(),
-                    style = MaterialTheme.typography.displayLarge
+                    style = MaterialTheme.typography.displayLarge,
+                    fontWeight = FontWeight.ExtraBold,
                 )
             }
 
@@ -174,7 +175,8 @@ fun PantallaPerfil(
 fun BookRowItem(libro: Libro) {
     Card(
         modifier = Modifier.size(width = 150.dp, height = 220.dp),
-        elevation = CardDefaults.cardElevation(defaultElevation = 2.dp)
+        elevation = CardDefaults.cardElevation(defaultElevation = 2.dp),
+        colors = CardDefaults.cardColors(Color(0xFFe7d0a7) )
     ) {
         Column(
             horizontalAlignment = Alignment.CenterHorizontally
@@ -185,16 +187,17 @@ fun BookRowItem(libro: Libro) {
                 modifier = Modifier
                     .fillMaxWidth()
                     .height(50.dp),
-                contentScale = ContentScale.Crop
+                contentScale = ContentScale.Crop,
             )
             Spacer(modifier = Modifier.height(8.dp))
             Text(
                 text = libro.titulo,
                 textAlign = TextAlign.Center,
-                fontWeight = FontWeight.Bold,
+                fontWeight = FontWeight.ExtraBold,
                 modifier = Modifier.padding(horizontal = 8.dp),
                 maxLines = 2,
-                overflow = TextOverflow.Ellipsis
+                overflow = TextOverflow.Ellipsis,
+                color = Color.White
             )
             Spacer(modifier = Modifier.height(8.dp))
             Row(horizontalArrangement = Arrangement.Center) {
@@ -239,7 +242,7 @@ fun LibroFavoritoItem(libro: Libro, onClick: () -> Unit) {
             .padding(horizontal = 16.dp), // Añade espacio a los lados
         onClick = onClick,
         elevation = CardDefaults.cardElevation(defaultElevation = 2.dp),
-        colors = CardDefaults.cardColors(containerColor = MaterialTheme.colorScheme.surfaceVariant)
+        colors = CardDefaults.cardColors(containerColor = Color(0xFF723115))
     ) {
         Row(
             verticalAlignment = Alignment.CenterVertically,
@@ -255,7 +258,8 @@ fun LibroFavoritoItem(libro: Libro, onClick: () -> Unit) {
                     fontWeight = FontWeight.Bold,
                     style = MaterialTheme.typography.titleMedium,
                     maxLines = 1,
-                    overflow = TextOverflow.Ellipsis
+                    overflow = TextOverflow.Ellipsis,
+                    color = Color.White
                 )
 
             }

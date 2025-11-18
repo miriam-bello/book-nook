@@ -19,6 +19,7 @@ import androidx.compose.material.icons.filled.Add
 import androidx.compose.material.icons.filled.Create
 import androidx.compose.material.icons.filled.Delete
 import androidx.compose.material3.AlertDialog
+import androidx.compose.material3.ButtonDefaults
 import androidx.compose.material3.Checkbox
 import androidx.compose.material3.FloatingActionButton
 import androidx.compose.material3.Icon
@@ -42,6 +43,7 @@ import androidx.compose.runtime.saveable.rememberSaveable
 import androidx.compose.runtime.setValue
 import androidx.compose.ui.Alignment
 import androidx.compose.ui.Modifier
+import androidx.compose.ui.graphics.Color
 import androidx.compose.ui.tooling.preview.Preview
 import androidx.compose.ui.unit.dp
 import androidx.leanback.widget.Row
@@ -87,8 +89,7 @@ class MainActivity : ComponentActivity() {
                     bottomBar = {
                         NavigationBar(
                             windowInsets = NavigationBarDefaults.windowInsets,
-                            containerColor = MaterialTheme.colorScheme.primary,
-                            contentColor = MaterialTheme.colorScheme.primary
+                            containerColor = MaterialTheme.colorScheme.secondary,
                         ) {
                             Destination.entries.filter { entry ->
                                 entry == Destination.BIBLIOTECA
@@ -106,7 +107,7 @@ class MainActivity : ComponentActivity() {
                                             Icon(
                                                 imageVector = destination.icon,
                                                 contentDescription = destination.contentDescription,
-                                                tint = MaterialTheme.colorScheme.secondary
+                                                tint = MaterialTheme.colorScheme.tertiary
                                             )
                                         },
                                         label = { Text(destination.label) }
@@ -123,7 +124,7 @@ class MainActivity : ComponentActivity() {
                                 FloatingActionButton(
                                     onClick = {
                                         navController.navigate(Destination.REVIEW.route)
-                                    }, containerColor = MaterialTheme.colorScheme.inverseOnSurface
+                                    }, containerColor = MaterialTheme.colorScheme.secondary
 
                                 ) {
                                     Icon(
@@ -136,7 +137,7 @@ class MainActivity : ComponentActivity() {
                                 FloatingActionButton(
                                     onClick = {
                                         detallesViewModel.addingBook(true)
-                                    }, containerColor = MaterialTheme.colorScheme.onBackground,
+                                    }, containerColor = Color(0xFF7a552f),
 
                                     // 2. Color del contenido (el ícono '+' en este caso)
                                     contentColor = MaterialTheme.colorScheme.primary
@@ -173,13 +174,11 @@ class MainActivity : ComponentActivity() {
                     if (addingBook) {
                         AlertDialog(
                             onDismissRequest = {
-                                // Se ejecuta si el usuario pulsa fuera del diálogo
                                 detallesViewModel.addingBook(false)
                             },
                             title = {
                                 Text("¿A qué lista quieres añadir este libro?")
                             },
-                            // 3. Reestructuramos el contenido del diálogo
                             text = {
                                 val estados =
                                     listOf(Estatus.PENDIENTE, Estatus.LEYENDO, Estatus.LEIDO)
@@ -190,13 +189,13 @@ class MainActivity : ComponentActivity() {
                                             modifier = Modifier
                                                 .fillMaxWidth()
                                                 .clickable { estadoSeleccionado = estado }
-                                            // Para que toda la fila sea clickeable
                                         ) {
                                             RadioButton(
                                                 selected = (estado == estadoSeleccionado),
                                                 onClick = { estadoSeleccionado = estado },
                                                 colors = RadioButtonDefaults.colors(
-                                                    unselectedColor = MaterialTheme.colorScheme.primary
+                                                    unselectedColor = Color(0xFF7a552f),
+                                                    selectedColor = Color(0xFF7a552f)
                                                 )
                                             )
                                             Text(
@@ -231,7 +230,8 @@ class MainActivity : ComponentActivity() {
 
                                         detallesViewModel.addingBook(false)
 
-                                    }
+                                    },
+                                    colors = ButtonDefaults.textButtonColors(Color(0xFF7a552f))
                                 ) {
                                     Text("Confirmar")
                                 }
@@ -240,14 +240,16 @@ class MainActivity : ComponentActivity() {
                                 TextButton(
                                     onClick = {
                                         detallesViewModel.addingBook(false)
-                                    }
+                                    },
+
+                                    colors = ButtonDefaults.textButtonColors(Color(0xFF7a552f))
                                 ) {
                                     Text("Cancelar")
                                 }
                             },
-                            containerColor = MaterialTheme.colorScheme.onBackground,
-                            titleContentColor = MaterialTheme.colorScheme.primary,
-                            textContentColor = MaterialTheme.colorScheme.primary
+                            containerColor = Color(0xFFFAF2E9),
+                            titleContentColor = MaterialTheme.colorScheme.tertiary,
+                            textContentColor = MaterialTheme.colorScheme.tertiary
                         )
                     }
                     //Dialogo Borrado
@@ -274,7 +276,8 @@ class MainActivity : ComponentActivity() {
                                 TextButton(
                                     onClick = {
                                         mostrandoDialogoBorrado = false
-                                    }
+                                    },
+                                    colors = ButtonDefaults.textButtonColors(Color(0xFF7a552f))
                                 ) {
                                     Text("Cancelar")
                                 }

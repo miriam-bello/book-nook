@@ -17,4 +17,6 @@ val MarronClaro = Color(0xFF7a552f)
 
 val Verde = Color(0xFF9d9166)
 val Beige = Color(0xFFe7d0a7)
-val Blanco = Color(0xFFFFFFFF)
+val Blanco = Color(0xFFFAF2E9)
+
+val Negro = Color(0xFF484444)

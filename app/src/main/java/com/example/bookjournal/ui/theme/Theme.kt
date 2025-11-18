@@ -22,42 +22,17 @@ private val LightColorScheme = lightColorScheme(
 //    secondary = PurpleGrey40,
 //    tertiary = Pink40
     primary = Beige,
-
-    // Color secundario: Para elementos menos prominentes como filtros o iconos secundarios.
+    onPrimary = Negro,
     secondary = Verde,
+    tertiary = MarrronOscuro,
 
-    // Color terciario: Para acentos o destacar elementos.
-    tertiary = MarronClaro,
+    background = Blanco,
+    onBackground = Negro,
 
-    background = Verde,
+    surface = Beige,
+    surfaceVariant = Beige,
 
-    // Color de superficie: El color de los componentes que van sobre el fondo, como las Cards.
-    surface = Beige, // #e7d0a7
-    surfaceVariant = MarronClaro,
-    surfaceTint = Beige,
-
-    // Color del texto/iconos SOBRE el color primario
-    // Un blanco o un beige muy claro funcionará bien.
-    onPrimary = Beige,
-
-    // Color del texto/iconos SOBRE el color secundario
-    onSecondary = Beige,
-
-    // Color del texto/iconos SOBRE el color terciario
-    onTertiary = Beige,
-
-    // Color del texto/iconos SOBRE el color de fondo
-    // Aquí es crucial el contraste. El marrón oscuro es perfecto.
-    onBackground = MarronRojizo,
-
-    // Color del texto/iconos SOBRE el color de superficie (Beige).
-    // También usamos el marrón oscuro para la legibilidad.
-    onSurface = MarrronOscuro, // #452e1d
-
-    onTertiaryContainer = Beige,
-    onSecondaryContainer = Verde,
-    onPrimaryContainer = MarrronOscuro,
-    secondaryContainer = MarronClaro
+    secondaryContainer = Blanco
 
     /* Other default colors to override
     background = Color(0xFFFFFBFE),

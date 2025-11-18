@@ -24,7 +24,9 @@ import androidx.compose.material3.IconButton
 import androidx.compose.material3.MaterialTheme
 import androidx.compose.material3.OutlinedTextField
 import androidx.compose.material3.Switch
+import androidx.compose.material3.SwitchDefaults
 import androidx.compose.material3.Text
+import androidx.compose.material3.TextFieldDefaults
 import androidx.compose.runtime.Composable
 import androidx.compose.runtime.getValue
 import androidx.compose.runtime.mutableStateOf
@@ -127,7 +129,7 @@ fun PantallaReview(
                     Icon(
                         imageVector = if (index <= rating) Icons.Filled.Star else Icons.Filled.Star,
                         contentDescription = "Estrella $index",
-                        tint = if (index <= rating) Color.Yellow else MaterialTheme.colorScheme.onSurfaceVariant,
+                        tint = if (index <= rating) Color(0xFF9d9166) else Color(0xFF9d9166),
                         modifier = Modifier.size(40.dp)
                     )
                 }
@@ -149,7 +151,7 @@ fun PantallaReview(
                     Icon(
                         imageVector = if (index <= spicyRating) Icons.Filled.Favorite else Icons.Filled.FavoriteBorder,
                         contentDescription = "Spicy $index",
-                        tint = if (index <= spicyRating) Color.Red else MaterialTheme.colorScheme.onSurfaceVariant,
+                        tint = if (index <= spicyRating)  Color(0xFF723115) else Color(0xFF723115),
                         modifier = Modifier.size(40.dp)
                     )
                 }
@@ -166,7 +168,11 @@ fun PantallaReview(
             modifier = Modifier
                 .fillMaxWidth()
                 .height(350.dp),
-            singleLine = false
+            singleLine = false,
+            colors = androidx.compose.material3.TextFieldDefaults.colors(
+                focusedContainerColor = Color(0xFFe7d0a7),
+                unfocusedContainerColor = Color(0xFFe7d0a7)
+            )
         )
 
         Spacer(modifier = Modifier.height(15.dp))
@@ -182,7 +188,10 @@ fun PantallaReview(
             )
             Switch(
                 checked = isRecomendado,
-                onCheckedChange = { isRecomendado = it }
+                onCheckedChange = { isRecomendado = it },
+                colors = SwitchDefaults.colors(
+                    checkedThumbColor =  Color(0xFF723115),
+                )
             )
         }
 
@@ -197,7 +206,10 @@ fun PantallaReview(
             )
             Switch(
                 checked = isFavorite,
-                onCheckedChange = { isFavorite = it }
+                onCheckedChange = { isFavorite = it },
+                colors = SwitchDefaults.colors(
+                    checkedThumbColor =  Color(0xFF723115),
+                )
             )
         }
 
@@ -218,9 +230,9 @@ fun PantallaReview(
             },
             modifier = Modifier.fillMaxWidth(),
             colors = ButtonDefaults.buttonColors(
-                // 1. El color del fondo del botón
-                containerColor = MaterialTheme.colorScheme.onBackground,
-                // 2. El color del texto
+                //  El color del fondo del botón
+                containerColor = Color(0xFF723115),
+                //El color del texto
                 contentColor = MaterialTheme.colorScheme.primary
             )
         ) {
