@@ -21,6 +21,9 @@ class BibliotecaViewModel(val libroRepositorio: LibroRepositorio) : ViewModel() 
     var leyendoList: List<Libro> by mutableStateOf(emptyList())
         private set
 
+    var favoritoList: List<Libro> by mutableStateOf(emptyList())
+        private set
+
     fun inicializarBiblioteca() {
         viewModelScope.launch {
             libroRepositorio.getLibros().collect { listaCompletaDeLibros ->
@@ -28,6 +31,7 @@ class BibliotecaViewModel(val libroRepositorio: LibroRepositorio) : ViewModel() 
                 leidosList = listaCompletaDeLibros.filter {it.estatus.equals(Estatus.LEIDO) }
                 pendientesList = listaCompletaDeLibros.filter { it.estatus.equals(Estatus.PENDIENTE) }
                 leyendoList = listaCompletaDeLibros.filter { it.estatus.equals(Estatus.LEYENDO) }
+                favoritoList = listaCompletaDeLibros.filter { it.esFavorito == true }
             }
         }
     }

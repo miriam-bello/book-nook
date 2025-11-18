@@ -74,6 +74,46 @@ fun PantallaDetalles(
                         fontStyle = FontStyle.Italic
                     )
                 }
+
+                // Editorial
+                if (!bookInfo?.autor.isNullOrEmpty()) {
+                    Spacer(modifier = Modifier.height(4.dp))
+                    Text(
+                        text = "Editorial: ${bookInfo.editorial}",
+                        style = MaterialTheme.typography.titleMedium,
+                        fontStyle = FontStyle.Italic
+                    )
+                }
+
+                // fechaPublicacion
+                if (!bookInfo?.autor.isNullOrEmpty()) {
+                    Spacer(modifier = Modifier.height(4.dp))
+                    Text(
+                        text = "Fecha publicación ${bookInfo.fechaPublicacion}",
+                        style = MaterialTheme.typography.titleMedium,
+                        fontStyle = FontStyle.Italic
+                    )
+                }
+
+                // Páginas
+                if (!bookInfo?.autor.isNullOrEmpty()) {
+                    Spacer(modifier = Modifier.height(4.dp))
+                    Text(
+                        text = "Páginas ${bookInfo.paginas}",
+                        style = MaterialTheme.typography.titleMedium,
+                        fontStyle = FontStyle.Italic
+                    )
+                }
+
+                // idioma
+                if (!bookInfo?.autor.isNullOrEmpty()) {
+                    Spacer(modifier = Modifier.height(4.dp))
+                    Text(
+                        text = "Idioma ${bookInfo.idioma}",
+                        style = MaterialTheme.typography.titleMedium,
+                        fontStyle = FontStyle.Italic
+                    )
+                }
             }
         }
         Spacer(modifier = Modifier.height(16.dp))

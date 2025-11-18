@@ -36,6 +36,7 @@ import androidx.compose.ui.text.style.TextOverflow
 import androidx.compose.ui.unit.dp
 import androidx.navigation.NavHostController
 import coil.compose.AsyncImage
+import com.example.bookjournal.books.external.google.DetallesViewModel
 import com.example.bookjournal.books.external.google.PerfilViewModel
 import com.example.bookjournal.books.model.Libro
 
@@ -43,7 +44,8 @@ import com.example.bookjournal.books.model.Libro
 fun PantallaPerfil(
     modifier: Modifier,
     navController: NavHostController,
-    perfilViewModel: PerfilViewModel
+    perfilViewModel: PerfilViewModel,
+    detallesViewModel: DetallesViewModel
 ) {
     val librosLeyendo = perfilViewModel.leyendoList
     val librosReview = perfilViewModel.reviewsList
@@ -77,7 +79,8 @@ fun PantallaPerfil(
             }
         } else
             items(librosFavorito) { libro ->
-                LibroFavoritoItem(libro, {})
+                LibroFavoritoItem(libro, {navController.navigate("Detalles")
+                    detallesViewModel.selectedBook(libro)})
             }
 
         //-----------------Cuenteo-----------------
@@ -113,8 +116,9 @@ fun PantallaPerfil(
                 val primerLibro = librosLeyendo.first()
 
                 Card(
-                    modifier = Modifier.size(width = 150.dp, height = 150.dp), // Tamaño fijo
-                    onClick = { },
+                    modifier = Modifier.size(width = 150.dp, height = 150.dp),
+                    onClick = {navController.navigate("Detalles")
+                        detallesViewModel.selectedBook(primerLibro)},
                     elevation = CardDefaults.cardElevation(defaultElevation = 4.dp),
                     colors = CardDefaults.cardColors(
                         containerColor = MaterialTheme.colorScheme.surfaceVariant,
@@ -163,7 +167,8 @@ fun PantallaPerfil(
                 ) {
                     items(librosReview) { libro ->
                         // Llama a un composable reutilizable para mostrar cada libro
-                        BookRowItem(libro)
+                        BookRowItem(libro, {navController.navigate("Reviewhecha")
+                            detallesViewModel.selectedBook(libro)})
                     }
                 }
             }
@@ -172,9 +177,10 @@ fun PantallaPerfil(
 }
 
 @Composable
-fun BookRowItem(libro: Libro) {
+fun BookRowItem(libro: Libro, onClick: () -> Unit) {
     Card(
         modifier = Modifier.size(width = 150.dp, height = 220.dp),
+        onClick = onClick,
         elevation = CardDefaults.cardElevation(defaultElevation = 2.dp),
         colors = CardDefaults.cardColors(Color(0xFFe7d0a7) )
     ) {

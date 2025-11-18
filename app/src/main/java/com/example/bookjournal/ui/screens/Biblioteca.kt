@@ -70,6 +70,7 @@ fun PantallaBiblioteca(
     val librosList = when (listaMostrada) {
         "Leidos" -> bibliotecaViewModel.leidosList
         "Pendientes" -> bibliotecaViewModel.pendientesList
+        "Favoritos" -> bibliotecaViewModel.favoritoList
         else -> bibliotecaViewModel.leyendoList
     }
 

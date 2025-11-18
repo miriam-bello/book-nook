@@ -26,6 +26,7 @@ import com.example.bookjournal.ui.screens.PantallaBusqueda
 import com.example.bookjournal.ui.screens.PantallaDetalles
 import com.example.bookjournal.ui.screens.PantallaPerfil
 import com.example.bookjournal.ui.screens.PantallaReview
+import com.example.bookjournal.ui.screens.PantallaReviewHecha
 
 @Composable
 fun AppNavHost(
@@ -48,9 +49,10 @@ fun AppNavHost(
                when (destination) {
                    Destination.BUSQUEDA -> PantallaBusqueda(modifier,navController, busquedaViewModel, detallesViewModel)
                    Destination.BIBLIOTECA -> PantallaBiblioteca(modifier,navController, bibliotecaViewModel, detallesViewModel)
-                   Destination.PERFIL -> PantallaPerfil(modifier,navController, perfilViewModel)
+                   Destination.PERFIL -> PantallaPerfil(modifier,navController, perfilViewModel, detallesViewModel)
                    Destination.DETALLES -> PantallaDetalles(modifier,navController, detallesViewModel)
                    Destination.REVIEW -> PantallaReview(modifier,navController, detallesViewModel)
+                   Destination.REVIEWHECHA -> PantallaReviewHecha(modifier,navController, detallesViewModel,perfilViewModel)
                }
             }
         }
@@ -67,5 +69,6 @@ enum class Destination(
     BIBLIOTECA("Biblioteca", "Biblioteca", icon = R.drawable.book_4_24dp_1f1f1f_fill0_wght400_grad0_opsz24, "Biblioteca"),
     PERFIL("Perfil", "Perfil", icon = R.drawable.account_circle_24dp_1f1f1f_fill0_wght400_grad0_opsz24, "Perfil"),
     DETALLES("Detalles", "Detalles", icon = R.drawable.coffee_24dp_1f1f1f_fill0_wght400_grad0_opsz24, "Detalles"),
-    REVIEW("Review", "Review", R.drawable.coffee_24dp_1f1f1f_fill0_wght400_grad0_opsz24, "Review")
+    REVIEW("Review", "Review", R.drawable.coffee_24dp_1f1f1f_fill0_wght400_grad0_opsz24, "Review"),
+    REVIEWHECHA("Reviewhecha", "Reviewhecha", R.drawable.coffee_24dp_1f1f1f_fill0_wght400_grad0_opsz24, "Review"),
 }
