@@ -44,6 +44,9 @@ import androidx.compose.runtime.setValue
 import androidx.compose.ui.Alignment
 import androidx.compose.ui.Modifier
 import androidx.compose.ui.graphics.Color
+import androidx.compose.ui.graphics.vector.ImageVector
+import androidx.compose.ui.res.painterResource
+import androidx.compose.ui.res.vectorResource
 import androidx.compose.ui.tooling.preview.Preview
 import androidx.compose.ui.unit.dp
 import androidx.leanback.widget.Row
@@ -105,7 +108,7 @@ class MainActivity : ComponentActivity() {
                                         },
                                         icon = {
                                             Icon(
-                                                imageVector = destination.icon,
+                                                imageVector = ImageVector.vectorResource(destination.icon),
                                                 contentDescription = destination.contentDescription,
                                                 tint = MaterialTheme.colorScheme.tertiary
                                             )
@@ -128,7 +131,7 @@ class MainActivity : ComponentActivity() {
 
                                 ) {
                                     Icon(
-                                        imageVector = Icons.Default.Create,
+                                        painter = painterResource(id = R.drawable.edit_note_24dp_1f1f1f_fill0_wght400_grad0_opsz24),
                                         contentDescription = "Review libro a la biblioteca"
                                     )
                                 }
@@ -139,8 +142,7 @@ class MainActivity : ComponentActivity() {
                                         detallesViewModel.addingBook(true)
                                     }, containerColor = Color(0xFF7a552f),
 
-                                    // 2. Color del contenido (el ícono '+' en este caso)
-                                    contentColor = MaterialTheme.colorScheme.primary
+                                    contentColor = MaterialTheme.colorScheme.background
 
                                 ) {
                                     Icon(

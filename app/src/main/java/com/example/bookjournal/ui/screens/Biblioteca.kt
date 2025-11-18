@@ -40,11 +40,13 @@ import androidx.compose.ui.Modifier
 import androidx.compose.ui.draw.clip
 import androidx.compose.ui.graphics.Color
 import androidx.compose.ui.layout.ContentScale
+import androidx.compose.ui.res.painterResource
 import androidx.compose.ui.text.style.TextAlign
 import androidx.compose.ui.text.style.TextOverflow
 import androidx.compose.ui.unit.dp
 import androidx.navigation.NavHostController
 import coil.compose.AsyncImage
+import com.example.bookjournal.R
 import com.example.bookjournal.books.external.google.BibliotecaViewModel
 import com.example.bookjournal.books.external.google.DetallesViewModel
 import com.example.bookjournal.books.model.Libro
@@ -121,7 +123,7 @@ fun PantallaBiblioteca(
                     listaMostrada = "Leyendo"
                 }) {
                     Icon(
-                        imageVector = Icons.Filled.Menu,
+                        painter = painterResource(id = R.drawable.book_ribbon_24dp_1f1f1f_fill0_wght400_grad0_opsz24),
                         contentDescription = "Leyendo",
                         tint = Color(0xFF723115)
 
@@ -134,10 +136,9 @@ fun PantallaBiblioteca(
                     listaMostrada = "Pendientes"
                 }) {
                     Icon(
-                        imageVector = Icons.Filled.Info,
+                        painter = painterResource(id = R.drawable.book_pendientes),
                         contentDescription = "Pendientes",
                         tint = Color(0xFF723115)
-
                     )
                 }
 
@@ -146,8 +147,20 @@ fun PantallaBiblioteca(
                     listaMostrada = "Leidos"
                 }) {
                     Icon(
-                        imageVector = Icons.Filled.Check,
+                        painter = painterResource(id = R.drawable.book_leidos),
                         contentDescription = "Leídos",
+                        tint = Color(0xFF723115)
+
+                    )
+                }
+
+                //Boton libros favoritos
+                IconButton(onClick = {
+                    listaMostrada = "Favoritos"
+                }) {
+                    Icon(
+                        painter = painterResource(id = R.drawable.star_shine_24dp_1f1f1f_fill0_wght400_grad0_opsz24),
+                        contentDescription = "Favoritos",
                         tint = Color(0xFF723115)
 
                     )

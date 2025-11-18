@@ -201,22 +201,18 @@ fun BookRowItem(libro: Libro) {
             )
             Spacer(modifier = Modifier.height(8.dp))
             Row(horizontalArrangement = Arrangement.Center) {
-                // 2. Itera 5 veces, una por cada estrella
                 (1..5).forEach { index ->
-                    // 3. Decide qué icono mostrar
                     val icon = if (index <= (libro.valoracion ?: 0)) {
-                        // Si el índice es <= a la puntuación, estrella llena
                         Icons.Filled.Favorite
                     } else {
-                        // Si no, estrella con borde (vacía)
-                        Icons.Outlined.FavoriteBorder // Necesitarás importar este
+                        Icons.Outlined.FavoriteBorder
                     }
                     Icon(
                         imageVector = icon,
                         contentDescription = "Estrella $index",
                         // 4. Dale un color y tamaño
-                        tint = Color(0xFFFFD700), // Color dorado para las estrellas
-                        modifier = Modifier.size(16.dp) // Tamaño pequeño para que quepa bien
+                        tint = Color(0xFF723115),
+                        modifier = Modifier.size(16.dp)
                     )
                 }
             }
@@ -233,7 +229,7 @@ fun BookRowItem(libro: Libro) {
     }
 }
 
-// --- CORRECCIÓN 3: NUEVO COMPOSABLE PARA UN DISEÑO ATRACTIVO ---
+
 @Composable
 fun LibroFavoritoItem(libro: Libro, onClick: () -> Unit) {
     Card(

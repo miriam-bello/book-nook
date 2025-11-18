@@ -1,5 +1,7 @@
 package com.example.bookjournal.ui.navegation
 
+import android.content.res.Resources
+import android.graphics.drawable.Drawable
 import androidx.compose.material.icons.Icons
 import androidx.compose.material.icons.filled.AccountBox
 import androidx.compose.material.icons.filled.Favorite
@@ -8,9 +10,12 @@ import androidx.compose.runtime.Composable
 import androidx.compose.runtime.collectAsState
 import androidx.compose.ui.Modifier
 import androidx.compose.ui.graphics.vector.ImageVector
+import androidx.compose.ui.res.painterResource
+import androidx.compose.ui.res.vectorResource
 import androidx.navigation.NavHostController
 import androidx.navigation.compose.NavHost
 import androidx.navigation.compose.composable
+import com.example.bookjournal.R
 import com.example.bookjournal.books.external.google.BibliotecaViewModel
 import com.example.bookjournal.books.external.google.BusquedaViewModel
 import com.example.bookjournal.books.external.google.DetallesViewModel
@@ -55,12 +60,12 @@ fun AppNavHost(
 enum class Destination(
     val route: String,
     val label: String,
-    val icon: ImageVector,
+    val icon: Int,
     val contentDescription: String
 ) {
-    BUSQUEDA("Busqueda", "Busqueda", Icons.Default.Home, "Busqueda"),
-    BIBLIOTECA("Biblioteca", "Biblioteca", Icons.Default.Favorite, "Biblioteca"),
-    PERFIL("Perfil", "Perfil", Icons.Default.AccountBox, "Perfil"),
-    DETALLES("Detalles", "Detalles", Icons.Default.AccountBox, "Detalles"),
-    REVIEW("Review", "Review", Icons.Default.AccountBox, "Review")
+    BUSQUEDA("Busqueda", "Busqueda", icon = R.drawable.search_24dp_1f1f1f_fill0_wght400_grad0_opsz24, "Busqueda"),
+    BIBLIOTECA("Biblioteca", "Biblioteca", icon = R.drawable.book_4_24dp_1f1f1f_fill0_wght400_grad0_opsz24, "Biblioteca"),
+    PERFIL("Perfil", "Perfil", icon = R.drawable.account_circle_24dp_1f1f1f_fill0_wght400_grad0_opsz24, "Perfil"),
+    DETALLES("Detalles", "Detalles", icon = R.drawable.coffee_24dp_1f1f1f_fill0_wght400_grad0_opsz24, "Detalles"),
+    REVIEW("Review", "Review", R.drawable.coffee_24dp_1f1f1f_fill0_wght400_grad0_opsz24, "Review")
 }

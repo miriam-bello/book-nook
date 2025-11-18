@@ -18,9 +18,11 @@ import androidx.compose.ui.Modifier
 import androidx.compose.ui.draw.clip
 import androidx.compose.ui.graphics.Color
 import androidx.compose.ui.layout.ContentScale
+import androidx.compose.ui.res.painterResource
 import androidx.compose.ui.unit.dp
 import androidx.navigation.NavHostController
 import coil.compose.AsyncImage
+import com.example.bookjournal.R
 import com.example.bookjournal.books.external.google.BookItem
 import com.example.bookjournal.books.external.google.BusquedaViewModel
 import com.example.bookjournal.books.external.google.DetallesViewModel
@@ -87,7 +89,7 @@ fun PantallaBusqueda(
 
             IconButton(onClick = {}) {
                 Icon(
-                    imageVector = Icons.Filled.Info,
+                    painter = painterResource(id = R.drawable.bookmark_24dp_1f1f1f_fill0_wght400_grad0_opsz24_1_),
                     contentDescription = "Leyendo",
                     tint = Color(0xFF723115)
                 )
@@ -95,7 +97,7 @@ fun PantallaBusqueda(
 
             IconButton(onClick = {}) {
                 Icon(
-                    imageVector = Icons.Filled.Info,
+                    painter = painterResource(id = R.drawable.bookmark_24dp_1f1f1f_fill0_wght400_grad0_opsz24_1_),
                     contentDescription = "Pendientes",
                     tint = Color(0xFF723115)
                 )
@@ -103,7 +105,7 @@ fun PantallaBusqueda(
 
             IconButton(onClick = {}) {
                 Icon(
-                    imageVector = Icons.Filled.Info,
+                    painter = painterResource(id = R.drawable.bookmark_24dp_1f1f1f_fill0_wght400_grad0_opsz24_1_),
                     contentDescription = "Leídos",
                     tint = Color(0xFF723115)
                 )
@@ -111,7 +113,7 @@ fun PantallaBusqueda(
 
             IconButton(onClick = {}) {
                 Icon(
-                    imageVector = Icons.Filled.Info,
+                    painter = painterResource(id = R.drawable.bookmark_24dp_1f1f1f_fill0_wght400_grad0_opsz24_1_),
                     contentDescription = "Leídos",
                     tint = Color(0xFF723115)
                 )
@@ -119,7 +121,7 @@ fun PantallaBusqueda(
 
             IconButton(onClick = {}) {
                 Icon(
-                    imageVector = Icons.Filled.Info,
+                    painter = painterResource(id = R.drawable.bookmark_24dp_1f1f1f_fill0_wght400_grad0_opsz24_1_),
                     contentDescription = "Leídos",
                     tint = Color(0xFF723115)
                 )
