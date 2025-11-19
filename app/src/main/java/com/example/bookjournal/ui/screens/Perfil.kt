@@ -1,14 +1,22 @@
 package com.example.bookjournal.ui.screens
 
+import androidx.compose.foundation.Image
+import androidx.compose.foundation.background
 import androidx.compose.foundation.layout.Arrangement
+import androidx.compose.foundation.layout.Box
 import androidx.compose.foundation.layout.Column
 import androidx.compose.foundation.layout.PaddingValues
 import androidx.compose.foundation.layout.Row
 import androidx.compose.foundation.layout.Spacer
+import androidx.compose.foundation.layout.absolutePadding
+import androidx.compose.foundation.layout.fillMaxSize
 import androidx.compose.foundation.layout.fillMaxWidth
 import androidx.compose.foundation.layout.height
 import androidx.compose.foundation.layout.padding
+import androidx.compose.foundation.layout.requiredWidth
 import androidx.compose.foundation.layout.size
+import androidx.compose.foundation.layout.width
+import androidx.compose.foundation.layout.wrapContentHeight
 import androidx.compose.foundation.lazy.LazyColumn
 import androidx.compose.foundation.lazy.LazyRow
 import androidx.compose.foundation.lazy.items
@@ -28,14 +36,17 @@ import androidx.compose.runtime.LaunchedEffect
 import androidx.compose.ui.Alignment
 import androidx.compose.ui.Modifier
 import androidx.compose.ui.draw.clip
+import androidx.compose.ui.draw.rotate
 import androidx.compose.ui.graphics.Color
 import androidx.compose.ui.layout.ContentScale
+import androidx.compose.ui.res.painterResource
 import androidx.compose.ui.text.font.FontWeight
 import androidx.compose.ui.text.style.TextAlign
 import androidx.compose.ui.text.style.TextOverflow
 import androidx.compose.ui.unit.dp
 import androidx.navigation.NavHostController
 import coil.compose.AsyncImage
+import com.example.bookjournal.R
 import com.example.bookjournal.books.external.google.DetallesViewModel
 import com.example.bookjournal.books.external.google.PerfilViewModel
 import com.example.bookjournal.books.model.Libro
@@ -57,7 +68,7 @@ fun PantallaPerfil(
 
     LazyColumn(
         modifier = modifier.padding(top = 32.dp),
-        contentPadding = PaddingValues(bottom = 16.dp),
+        contentPadding = PaddingValues(bottom = 10.dp),
         horizontalAlignment = Alignment.CenterHorizontally,
         verticalArrangement = Arrangement.spacedBy(16.dp)
     ) {
@@ -77,11 +88,24 @@ fun PantallaPerfil(
                     modifier = Modifier.padding(16.dp)
                 )
             }
-        } else
-            items(librosFavorito) { libro ->
-                LibroFavoritoItem(libro, {navController.navigate("Detalles")
-                    detallesViewModel.selectedBook(libro)})
+        } else {
+            item {
+                LazyRow(
+                    contentPadding = PaddingValues(horizontal = 0.1.dp),
+                    horizontalArrangement = Arrangement.spacedBy(3.dp)
+                ) {
+                    items(librosFavorito) { libro ->
+                        LibroFavoritoItem(
+                            libro = libro,
+                            onClick = {
+                                navController.navigate("Detalles")
+                                detallesViewModel.selectedBook(libro)
+                            }
+                        )
+                    }
+                }
             }
+        }
 
         //-----------------Cuenteo-----------------
         item {
@@ -234,37 +258,55 @@ fun BookRowItem(libro: Libro, onClick: () -> Unit) {
         }
     }
 }
-
-
 @Composable
 fun LibroFavoritoItem(libro: Libro, onClick: () -> Unit) {
+    val cardWidth = 45.dp
+    val cardHeight = 190.dp
+
     Card(
         modifier = Modifier
-            .fillMaxWidth()
-            .padding(horizontal = 16.dp), // Añade espacio a los lados
+            .width(cardWidth)
+            .height(cardHeight),
         onClick = onClick,
         elevation = CardDefaults.cardElevation(defaultElevation = 2.dp),
-        colors = CardDefaults.cardColors(containerColor = Color(0xFF723115))
+        colors = CardDefaults.cardColors(containerColor = Color(0xFF723115)),
     ) {
-        Row(
-            verticalAlignment = Alignment.CenterVertically,
-            modifier = Modifier.padding(12.dp) // Padding interno de la tarjeta
+        // 1. CREAMOS UN BOX PADRE para apilar la imagen y el texto
+        Box(
+            modifier = Modifier.fillMaxSize(),
+            contentAlignment = Alignment.Center // Centramos todo por defecto
         ) {
-            Column(
-                modifier = Modifier
-                    .weight(1f)
-                    .padding(start = 16.dp)
-            ) {
-                Text(
-                    text = libro.titulo,
-                    fontWeight = FontWeight.Bold,
-                    style = MaterialTheme.typography.titleMedium,
-                    maxLines = 1,
-                    overflow = TextOverflow.Ellipsis,
-                    color = Color.White
-                )
 
-            }
+            // CAPA 1: La Imagen de fondo
+            Image(
+                painter = painterResource(id = R.drawable.lomo),
+                contentDescription = null,
+                contentScale = ContentScale.Crop,
+                modifier = Modifier.fillMaxSize()
+            )
+
+            // (Opcional) CAPA 2: Un velo oscuro para que se lea el texto blanco
+            Box(
+                modifier = Modifier
+                    .fillMaxSize()
+                    .background(Color.Black.copy(alpha = 0.3f))
+            )
+
+            // CAPA 3: El Texto
+            // No necesitas otro Box aquí si ya estamos en el Box padre,
+            // pero puedes dejarlo para controlar la alineación fina.
+            Text(
+                text = libro.titulo,
+                style = MaterialTheme.typography.bodyMedium,
+                maxLines = 2,
+                overflow = TextOverflow.Ellipsis,
+                color = Color(0xFFe7d0a7),
+                textAlign = TextAlign.Center,
+                modifier = Modifier
+                    .rotate(-90f)
+                    .requiredWidth(cardHeight) // Obliga a usar el alto como ancho
+                    .wrapContentHeight(Alignment.CenterVertically)
+            )
         }
     }
 }
