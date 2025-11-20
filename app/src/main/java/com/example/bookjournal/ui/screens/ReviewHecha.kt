@@ -94,7 +94,7 @@ fun PantallaReviewHecha(
                     if (bookInfo?.esRecomendado == true) {
                         Spacer(modifier = Modifier.width(8.dp))
                         Icon(
-                            imageVector = ImageVector.vectorResource(id = R.drawable.thumb_up_24dp_1f1f1f_fill0_wght400_grad0_opsz24),
+                            imageVector = ImageVector.vectorResource(id = R.drawable.thumbs_up_seal),
                             contentDescription = "Recomendado",
                             tint = Color(0xFF9d9166),
                             modifier = Modifier.size(60.dp)

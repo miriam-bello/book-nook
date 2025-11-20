@@ -33,6 +33,7 @@ import androidx.compose.material3.MaterialTheme
 import androidx.compose.material3.Text
 import androidx.compose.runtime.Composable
 import androidx.compose.runtime.LaunchedEffect
+import androidx.compose.runtime.saveable.rememberSaveable
 import androidx.compose.ui.Alignment
 import androidx.compose.ui.Modifier
 import androidx.compose.ui.draw.clip
@@ -92,7 +93,7 @@ fun PantallaPerfil(
             item {
                 LazyRow(
                     contentPadding = PaddingValues(horizontal = 0.1.dp),
-                    horizontalArrangement = Arrangement.spacedBy(3.dp)
+                    horizontalArrangement = Arrangement.spacedBy(1.dp)
                 ) {
                     items(librosFavorito) { libro ->
                         LibroFavoritoItem(
@@ -263,15 +264,24 @@ fun LibroFavoritoItem(libro: Libro, onClick: () -> Unit) {
     val cardWidth = 45.dp
     val cardHeight = 190.dp
 
+    val lomosDrawables = listOf(
+        R.drawable.lomo,
+        R.drawable.lomo1,
+        R.drawable.lomo2,
+        R.drawable.lomo3,
+    )
+
+    val randomLomo = rememberSaveable {
+        lomosDrawables.random()
+    }
     Card(
         modifier = Modifier
             .width(cardWidth)
             .height(cardHeight),
         onClick = onClick,
-        elevation = CardDefaults.cardElevation(defaultElevation = 2.dp),
-        colors = CardDefaults.cardColors(containerColor = Color(0xFF723115)),
+        colors = CardDefaults.cardColors(containerColor = Color(0xFFFAF2E9)),
     ) {
-        // 1. CREAMOS UN BOX PADRE para apilar la imagen y el texto
+
         Box(
             modifier = Modifier.fillMaxSize(),
             contentAlignment = Alignment.Center // Centramos todo por defecto
@@ -279,28 +289,22 @@ fun LibroFavoritoItem(libro: Libro, onClick: () -> Unit) {
 
             // CAPA 1: La Imagen de fondo
             Image(
-                painter = painterResource(id = R.drawable.lomo),
+                painter = painterResource(id = randomLomo),
                 contentDescription = null,
                 contentScale = ContentScale.Crop,
                 modifier = Modifier.fillMaxSize()
             )
-
-            // (Opcional) CAPA 2: Un velo oscuro para que se lea el texto blanco
             Box(
                 modifier = Modifier
                     .fillMaxSize()
-                    .background(Color.Black.copy(alpha = 0.3f))
             )
 
-            // CAPA 3: El Texto
-            // No necesitas otro Box aquí si ya estamos en el Box padre,
-            // pero puedes dejarlo para controlar la alineación fina.
             Text(
                 text = libro.titulo,
                 style = MaterialTheme.typography.bodyMedium,
                 maxLines = 2,
                 overflow = TextOverflow.Ellipsis,
-                color = Color(0xFFe7d0a7),
+                color = Color(0xFFFFFFFF),
                 textAlign = TextAlign.Center,
                 modifier = Modifier
                     .rotate(-90f)

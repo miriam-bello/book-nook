@@ -3,10 +3,12 @@ package com.example.bookjournal.books.external.google
 import androidx.compose.runtime.getValue
 import androidx.compose.runtime.mutableStateOf
 import androidx.compose.runtime.setValue
+import androidx.compose.ui.geometry.isEmpty
 import androidx.lifecycle.ViewModel
 import androidx.lifecycle.viewModelScope
 import kotlinx.coroutines.flow.MutableStateFlow
 import kotlinx.coroutines.flow.asStateFlow
+import kotlinx.coroutines.flow.catch
 import kotlinx.coroutines.flow.debounce
 import kotlinx.coroutines.flow.distinctUntilChanged
 import kotlinx.coroutines.flow.flatMapLatest
@@ -22,6 +24,13 @@ class BusquedaViewModel : ViewModel() {
 
     var isLoading: Boolean by mutableStateOf(false)
         private set
+
+    var noResultsFound: Boolean by mutableStateOf(false)
+        private set
+
+    var isError: Boolean by mutableStateOf(false)
+        private set
+
 
     private val _searchText = MutableStateFlow(SearchData("libro", "newest"))
     val searchText = _searchText.asStateFlow()
@@ -41,8 +50,15 @@ class BusquedaViewModel : ViewModel() {
             }
             .onEach { result ->
                 // Actualiza la lista de libros con el resultado
-                bookList = result.items ?: emptyList()
-                // Oculta el indicador de carga
+                val itemsEncontrados = result.items ?: emptyList()
+                bookList = itemsEncontrados
+
+                // Si la lista está vacía, activamos la bandera de "No encontrados"
+                noResultsFound = itemsEncontrados.isEmpty()
+
+                isLoading = false
+            }.catch { e ->
+                isError = true
                 isLoading = false
             }
             // Inicia el Flow en el scope del ViewModel

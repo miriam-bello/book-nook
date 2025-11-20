@@ -9,6 +9,7 @@ import androidx.compose.material.icons.Icons
 import androidx.compose.material.icons.filled.Check
 import androidx.compose.material.icons.filled.Info
 import androidx.compose.material.icons.filled.Menu
+import androidx.compose.material.icons.filled.Warning
 import androidx.compose.material3.*
 import androidx.compose.runtime.*
 import androidx.compose.runtime.getValue
@@ -130,12 +131,61 @@ fun PantallaBusqueda(
 
         Spacer(modifier = Modifier.height(8.dp))
 
+        val noResultsFound = busquedaViewModel.noResultsFound
+        val isError = busquedaViewModel.isError
         if (isLoading) {
             // Muestra un indicador de carga mientras se buscan los libros
             Box(modifier = Modifier.fillMaxWidth(), contentAlignment = Alignment.Center) {
                 CircularProgressIndicator()
             }
-        } else {
+
+        }else if (isError) {
+            // 2. ERROR DE CONEXIÓN (NUEVO BLOQUE)
+            Column(
+                modifier = Modifier.fillMaxSize(),
+                horizontalAlignment = Alignment.CenterHorizontally,
+                verticalArrangement = Arrangement.Center
+            ) {
+                Icon(
+                    imageVector = Icons.Default.Warning, // Icono de alerta
+                    contentDescription = "Error de conexión",
+                    tint = MaterialTheme.colorScheme.error, // Color rojo/error
+                    modifier = Modifier.size(50.dp)
+                )
+                Spacer(modifier = Modifier.height(16.dp))
+                Text(
+                    text = "Error de conexión",
+                    style = MaterialTheme.typography.titleMedium,
+                    color = MaterialTheme.colorScheme.onBackground
+                )
+                Text(
+                    text = "Comprueba tu internet e inténtalo de nuevo.",
+                    style = MaterialTheme.typography.bodyMedium,
+                    color = Color.Gray
+                )
+            }
+    }else if (noResultsFound) {
+            // OPCIÓN B: No hay resultados
+            Column(
+                modifier = Modifier.fillMaxSize(),
+                horizontalAlignment = Alignment.CenterHorizontally,
+                verticalArrangement = Arrangement.Center
+            ) {
+                Icon(
+                    imageVector = Icons.Default.Info,
+                    contentDescription = null,
+                    tint = Color.Gray,
+                    modifier = Modifier.size(50.dp)
+                )
+                Spacer(modifier = Modifier.height(16.dp))
+                Text(
+                    text = "No se encontraron libros",
+                    style = MaterialTheme.typography.titleMedium,
+                    color = Color.Gray
+                )
+            }
+        }
+        else {
             // Muestra la lista de libros encontrados
             LazyColumn(verticalArrangement = Arrangement.spacedBy(8.dp)) {
                 items(bookList) { libro ->

@@ -154,8 +154,6 @@ class MainActivity : ComponentActivity() {
                                 //Borrar de la biblioteca
                                 FloatingActionButton(
                                     onClick = {
-                                        // detallesViewModel.borrarLibro()
-                                        //abrir un pop up y que pregunte
                                         mostrandoDialogoBorrado = true
                                     }, containerColor = MaterialTheme.colorScheme.error
 
