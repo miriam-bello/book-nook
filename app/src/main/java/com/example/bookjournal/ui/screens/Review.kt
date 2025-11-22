@@ -28,6 +28,7 @@ import androidx.compose.material3.SwitchDefaults
 import androidx.compose.material3.Text
 import androidx.compose.material3.TextFieldDefaults
 import androidx.compose.runtime.Composable
+import androidx.compose.runtime.collectAsState
 import androidx.compose.runtime.getValue
 import androidx.compose.runtime.mutableStateOf
 import androidx.compose.runtime.remember
@@ -56,13 +57,12 @@ fun PantallaReview(
     navController: NavHostController,
     detallesViewModel: DetallesViewModel
 ) {
-    var reviewText by remember { mutableStateOf("") } // Estado para el área de texto
-    var rating by remember { mutableStateOf(0) } // Estado para la puntuación de estrellas
-    var spicyRating by remember { mutableStateOf(0) } // Estado para la puntuación de spicy
-    var isFavorite by remember { mutableStateOf(false) } // Estado para el Switch
-    var isRecomendado by remember { mutableStateOf(false) } // Estado para el Switch
-
     val bookInfo = detallesViewModel.libro
+    val rating by detallesViewModel.rating.collectAsState()
+    val reviewText by detallesViewModel.reviewText.collectAsState()
+    val spicyRating by detallesViewModel.spicyRating.collectAsState()
+    val isRecomendado by detallesViewModel.isRecomendado.collectAsState()
+    val isFavorite by detallesViewModel.isFavorite.collectAsState()
 
     Column(
         modifier = modifier
@@ -128,12 +128,17 @@ fun PantallaReview(
             modifier = Modifier.fillMaxWidth(),
             horizontalArrangement = Arrangement.Center
         ) {
-            (1..5).forEach { index ->
-                IconButton(onClick = { rating = index }) {
+
+            for (index in 1..5) {
+                IconButton(onClick = { detallesViewModel.setRating(index) }) {
                     Icon(
-                        imageVector = (if (index <= rating) Icons.Filled.Star else ImageVector.vectorResource(id = R.drawable.star_rate_24dp_1f1f1f_fill0_wght400_grad0_opsz24)),
+                        imageVector = (if (index <= rating) Icons.Filled.Star else ImageVector.vectorResource(
+                            id = R.drawable.star_rate_24dp_1f1f1f_fill0_wght400_grad0_opsz24
+                        )),
                         contentDescription = "Estrella $index",
-                        tint = if (index <= rating) Color(0xFF9d9166) else Color(0xFF9d9166),
+                        tint = if (index <= rating) Color(0xFF9d9166) else Color(
+                            0xFF9d9166
+                        ),
                         modifier = Modifier.size(40.dp)
                     )
                 }
@@ -151,11 +156,13 @@ fun PantallaReview(
             horizontalArrangement = Arrangement.Center
         ) {
             (1..5).forEach { index ->
-                IconButton(onClick = { spicyRating = index }) {
+                IconButton(onClick = { detallesViewModel.setSpicyRating(index)}) {
                     Icon(
-                        imageVector = (if (index <= spicyRating) ImageVector.vectorResource(id = R.drawable.spicy_relleno) else ImageVector.vectorResource(id = R.drawable.spicy_borde)),
+                        imageVector = (if (index <= spicyRating) ImageVector.vectorResource(id = R.drawable.spicy_relleno) else ImageVector.vectorResource(
+                            id = R.drawable.spicy_borde
+                        )),
                         contentDescription = "Spicy $index",
-                        tint = if (index <= spicyRating)  Color(0xFF723115) else Color(0xFF723115),
+                        tint = if (index <= spicyRating) Color(0xFF723115) else Color(0xFF723115),
                         modifier = Modifier.size(40.dp)
                     )
                 }
@@ -167,7 +174,7 @@ fun PantallaReview(
         //escribir reseña
         OutlinedTextField(
             value = reviewText,
-            onValueChange = { reviewText = it },
+            onValueChange = { detallesViewModel.setReviewText(it) },
             label = { Text("Escribe tu reseña...") },
             modifier = Modifier
                 .fillMaxWidth()
@@ -192,9 +199,9 @@ fun PantallaReview(
             )
             Switch(
                 checked = isRecomendado,
-                onCheckedChange = { isRecomendado = it },
+                onCheckedChange = { detallesViewModel.setIsRecommended(it) },
                 colors = SwitchDefaults.colors(
-                    checkedThumbColor =  Color(0xFF723115),
+                    checkedThumbColor = Color(0xFF723115),
                 )
             )
         }
@@ -210,9 +217,9 @@ fun PantallaReview(
             )
             Switch(
                 checked = isFavorite,
-                onCheckedChange = { isFavorite = it },
+                onCheckedChange = { detallesViewModel.setIsFavorite(it) },
                 colors = SwitchDefaults.colors(
-                    checkedThumbColor =  Color(0xFF723115),
+                    checkedThumbColor = Color(0xFF723115),
                 )
             )
         }

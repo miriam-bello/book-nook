@@ -1,5 +1,9 @@
 package com.example.bookjournal.books.external.google
 
+import androidx.compose.runtime.getValue
+import androidx.compose.runtime.mutableStateOf
+import androidx.compose.runtime.remember
+import androidx.compose.runtime.setValue
 import androidx.lifecycle.ViewModel
 import androidx.lifecycle.viewModelScope
 import com.example.bookjournal.books.model.Estatus
@@ -14,12 +18,42 @@ class DetallesViewModel(val libroRepository: LibroRepositorio) : ViewModel() {
     private var _addingBook = MutableStateFlow(false);
     val addingBook = _addingBook.asStateFlow()
 
+    //puntuacion
+    var _rating = MutableStateFlow(0)
+    val rating = _rating.asStateFlow()
+
+    //texto review
+    val _reviewText = MutableStateFlow("")
+    val reviewText = _reviewText.asStateFlow()
+
+    //puntuacion spicy
+    val _spicyRating = MutableStateFlow(0)
+    val spicyRating = _spicyRating.asStateFlow()
+
+    //es favorito
+    val _isFavorite = MutableStateFlow(false)
+    val isFavorite = _isFavorite.asStateFlow()
+
+    // es recomendado
+    val _isRecomendado = MutableStateFlow(false)
+    val isRecomendado = _isRecomendado.asStateFlow()
+
+
     fun addingBook(addingBook: Boolean) {
         this._addingBook.value = addingBook
     }
 
     fun selectedBook(libroItem: Libro) {
         libro = libroItem
+        _rating.value = libroItem.valoracion ?: 0
+        _reviewText.value = libroItem.resenha ?: ""
+        _spicyRating.value = libroItem.spicy ?: 0
+        _isRecomendado.value = libroItem.esRecomendado ?: false
+        _isFavorite.value = libroItem.esFavorito ?: false
+    }
+
+    fun estaEnBiblioteca(): Boolean {
+        return libro?.id != null
     }
 
     fun bookItemToLibro(bookItem: BookItem, estado: Estatus): Libro {
@@ -67,6 +101,27 @@ class DetallesViewModel(val libroRepository: LibroRepositorio) : ViewModel() {
         }
     }
 
+    fun setRating(rating: Int) {
+        _rating.value = rating
+    }
+
+    fun setReviewText(reviewText: String) {
+        _reviewText.value = reviewText
+    }
+
+    fun setSpicyRating(spicyRating: Int) {
+        _spicyRating.value = spicyRating
+    }
+
+    fun setIsFavorite(isFavorite: Boolean) {
+        _isFavorite.value = isFavorite
+    }
+
+    fun setIsRecommended(isRecommended: Boolean) {
+        _isRecomendado.value = isRecommended
+    }
+
+
     fun guardarReview(
         puntuacionEstrellas: Int,
         puntuacionSpicy: Int,
@@ -92,6 +147,7 @@ class DetallesViewModel(val libroRepository: LibroRepositorio) : ViewModel() {
         viewModelScope.launch {
             libroRepository.insertLibro(libroActualizado)
         }
+
 
     }
 

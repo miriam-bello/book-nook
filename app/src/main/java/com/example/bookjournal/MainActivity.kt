@@ -122,20 +122,21 @@ class MainActivity : ComponentActivity() {
                         //no mostrar el boton en otras pantallas
                         if (pantallaActual == Destination.DETALLES) {
                             Column(verticalArrangement = Arrangement.spacedBy(16.dp)) {
+                                if (detallesViewModel.estaEnBiblioteca()) {
 
-                                //navega a la pantalla de review
-                                FloatingActionButton(
-                                    onClick = {
-                                        navController.navigate(Destination.REVIEW.route)
-                                    }, containerColor = MaterialTheme.colorScheme.secondary
+                                    //navega a la pantalla de review
+                                    FloatingActionButton(
+                                        onClick = {
+                                            navController.navigate(Destination.REVIEW.route)
+                                        }, containerColor = MaterialTheme.colorScheme.secondary
 
-                                ) {
-                                    Icon(
-                                        painter = painterResource(id = R.drawable.edit_note_24dp_1f1f1f_fill0_wght400_grad0_opsz24),
-                                        contentDescription = "Review libro a la biblioteca"
-                                    )
+                                    ) {
+                                        Icon(
+                                            painter = painterResource(id = R.drawable.edit_note_24dp_1f1f1f_fill0_wght400_grad0_opsz24),
+                                            contentDescription = "Review libro a la biblioteca"
+                                        )
+                                    }
                                 }
-
                                 //Añadir a categoria
                                 FloatingActionButton(
                                     onClick = {
@@ -150,18 +151,19 @@ class MainActivity : ComponentActivity() {
                                         contentDescription = "Añadir libro a la biblioteca"
                                     )
                                 }
+                                if (detallesViewModel.estaEnBiblioteca()) {
+                                    //Borrar de la biblioteca
+                                    FloatingActionButton(
+                                        onClick = {
+                                            mostrandoDialogoBorrado = true
+                                        }, containerColor = MaterialTheme.colorScheme.error
 
-                                //Borrar de la biblioteca
-                                FloatingActionButton(
-                                    onClick = {
-                                        mostrandoDialogoBorrado = true
-                                    }, containerColor = MaterialTheme.colorScheme.error
-
-                                ) {
-                                    Icon(
-                                        imageVector = Icons.Default.Delete,
-                                        contentDescription = "Borrar libro a la biblioteca"
-                                    )
+                                    ) {
+                                        Icon(
+                                            imageVector = Icons.Default.Delete,
+                                            contentDescription = "Borrar libro a la biblioteca"
+                                        )
+                                    }
                                 }
                             }
                         }
