@@ -39,8 +39,10 @@ import androidx.compose.ui.Modifier
 import androidx.compose.ui.draw.clip
 import androidx.compose.ui.draw.rotate
 import androidx.compose.ui.graphics.Color
+import androidx.compose.ui.graphics.vector.ImageVector
 import androidx.compose.ui.layout.ContentScale
 import androidx.compose.ui.res.painterResource
+import androidx.compose.ui.res.vectorResource
 import androidx.compose.ui.text.font.FontWeight
 import androidx.compose.ui.text.style.TextAlign
 import androidx.compose.ui.text.style.TextOverflow
@@ -77,7 +79,6 @@ fun PantallaPerfil(
         item {
             Text(
                 text = "Tus Libros Favoritos",
-                style = MaterialTheme.typography.headlineSmall,
                 textAlign = TextAlign.Center,
             )
         }
@@ -116,7 +117,6 @@ fun PantallaPerfil(
             ) {
                 Text(
                     text = "Libros leidos:",
-                    style = MaterialTheme.typography.headlineLarge
                 )
 
                 Text(
@@ -234,15 +234,16 @@ fun BookRowItem(libro: Libro, onClick: () -> Unit) {
             Row(horizontalArrangement = Arrangement.Center) {
                 (1..5).forEach { index ->
                     val icon = if (index <= (libro.valoracion ?: 0)) {
-                        Icons.Filled.Favorite
+                        Icons.Filled.Star
                     } else {
-                        Icons.Outlined.FavoriteBorder
+                        ImageVector.vectorResource(
+                            id = R.drawable.star_rate_24dp_1f1f1f_fill0_wght400_grad0_opsz24)
                     }
                     Icon(
                         imageVector = icon,
                         contentDescription = "Estrella $index",
                         // 4. Dale un color y tamaño
-                        tint = Color(0xFF723115),
+                        tint = Color(0xFF9d9166),
                         modifier = Modifier.size(16.dp)
                     )
                 }

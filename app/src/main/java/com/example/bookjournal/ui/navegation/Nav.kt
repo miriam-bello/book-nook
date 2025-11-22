@@ -68,7 +68,7 @@ enum class Destination(
     BUSQUEDA("Busqueda", "Busqueda", icon = R.drawable.search_24dp_1f1f1f_fill0_wght400_grad0_opsz24, "Busqueda"),
     BIBLIOTECA("Biblioteca", "Biblioteca", icon = R.drawable.book_4_24dp_1f1f1f_fill0_wght400_grad0_opsz24, "Biblioteca"),
     PERFIL("Perfil", "Perfil", icon = R.drawable.account_circle_24dp_1f1f1f_fill0_wght400_grad0_opsz24, "Perfil"),
-    DETALLES("Detalles", "Detalles", icon = R.drawable.coffee_24dp_1f1f1f_fill0_wght400_grad0_opsz24, "Detalles"),
-    REVIEW("Review", "Review", R.drawable.coffee_24dp_1f1f1f_fill0_wght400_grad0_opsz24, "Review"),
-    REVIEWHECHA("Reviewhecha", "Reviewhecha", R.drawable.coffee_24dp_1f1f1f_fill0_wght400_grad0_opsz24, "Review"),
+    DETALLES("Detalles", "Detalles", icon = R.drawable.skull_24dp_1f1f1f_fill0_wght400_grad0_opsz24, "Detalles"),
+    REVIEW("Review", "Review", R.drawable.skull_24dp_1f1f1f_fill0_wght400_grad0_opsz24, "Review"),
+    REVIEWHECHA("Reviewhecha", "Reviewhecha", R.drawable.skull_24dp_1f1f1f_fill0_wght400_grad0_opsz24, "Review"),
 }

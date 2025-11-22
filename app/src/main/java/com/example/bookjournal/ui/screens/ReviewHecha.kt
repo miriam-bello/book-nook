@@ -96,8 +96,8 @@ fun PantallaReviewHecha(
                         Icon(
                             imageVector = ImageVector.vectorResource(id = R.drawable.thumbs_up_seal),
                             contentDescription = "Recomendado",
+                            modifier = Modifier.size(60.dp),
                             tint = Color(0xFF9d9166),
-                            modifier = Modifier.size(60.dp)
                         )
                     }
                 }

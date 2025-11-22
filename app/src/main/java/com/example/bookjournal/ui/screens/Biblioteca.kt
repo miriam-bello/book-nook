@@ -13,7 +13,6 @@ import androidx.compose.foundation.layout.height
 import androidx.compose.foundation.layout.padding
 import androidx.compose.foundation.layout.size
 import androidx.compose.foundation.lazy.grid.GridCells
-import androidx.compose.foundation.lazy.grid.GridItemSpan
 import androidx.compose.foundation.lazy.grid.LazyVerticalGrid
 import androidx.compose.foundation.lazy.grid.items
 import androidx.compose.foundation.shape.CircleShape
@@ -70,155 +69,148 @@ fun PantallaBiblioteca(
     var listaMostrada by remember { mutableStateOf("todos") }
     val librosList by remember {bibliotecaViewModel.librosAmostrar}
 
-
-    // LazyVerticalGrid para mostrar los libros en una cuadrícula
-    LazyVerticalGrid(
-        columns = GridCells.Fixed(3), // 3 columnas
-        modifier = modifier // Usar el modifier pasado por parámetro
+    Column(
+        modifier = modifier
             .fillMaxSize()
-            .padding(top = 32.dp),
-        // Agregamos padding inferior (bottom) para que no se corte con la barra de navegación
-        contentPadding = PaddingValues(start = 16.dp, end = 16.dp, bottom = 100.dp),
-        verticalArrangement = Arrangement.spacedBy(8.dp), // Espacio vertical entre celdas
-        horizontalArrangement = Arrangement.spacedBy(8.dp) // Espacio horizontal entre celdas
+            .padding(top = 32.dp)
     ) {
-        // El buscador ocupa las 3 columnas
-        item(span = { GridItemSpan(maxLineSpan) }) {
-            TextField(
-                value = searchText,
-                onValueChange = { searchText = it
-                                bibliotecaViewModel.filtrar(listaMostrada, searchText)},
-                label = { Text("Buscar libros en tu biblioteca...") },
-                modifier = Modifier.fillMaxWidth(),
-                colors = TextFieldDefaults.colors(
-                    // Color del contenedor (fondo) cuando está enfocado
-                    focusedContainerColor = MaterialTheme.colorScheme.surface,
-                    // Color del contenedor cuando no está enfocado
-                    unfocusedContainerColor = MaterialTheme.colorScheme.surface,
-                    // Color del texto
-                    focusedTextColor = MaterialTheme.colorScheme.onSurface,
-                    unfocusedTextColor = MaterialTheme.colorScheme.onSurfaceVariant,
-                    // Color de la línea inferior (indicador) cuando está enfocado
-                    focusedIndicatorColor = MaterialTheme.colorScheme.primary,
-                    // Color de la línea inferior cuando no está enfocado
-                    unfocusedIndicatorColor = MaterialTheme.colorScheme.outline,
-                    // Color del cursor
-                    cursorColor = MaterialTheme.colorScheme.primary
-                )
+        // Buscador (Fijo)
+        TextField(
+            value = searchText,
+            onValueChange = { searchText = it
+                            bibliotecaViewModel.filtrar(listaMostrada, searchText)},
+            label = { Text("Buscar libros en tu biblioteca...") },
+            modifier = Modifier
+                .fillMaxWidth()
+                .padding(horizontal = 16.dp),
+            colors = TextFieldDefaults.colors(
+                focusedContainerColor = MaterialTheme.colorScheme.surface,
+                unfocusedContainerColor = MaterialTheme.colorScheme.surface,
+                focusedTextColor = MaterialTheme.colorScheme.onSurface,
+                unfocusedTextColor = MaterialTheme.colorScheme.onSurfaceVariant,
+                focusedIndicatorColor = MaterialTheme.colorScheme.primary,
+                unfocusedIndicatorColor = MaterialTheme.colorScheme.outline,
+                cursorColor = MaterialTheme.colorScheme.primary
             )
-        }
+        )
 
-        // La fila de iconos también ocupa las 3 columnas
-        item(span = { GridItemSpan(maxLineSpan) }) {
-            Row(
-                modifier = Modifier
-                    .fillMaxWidth()
-                    .padding(vertical = 16.dp),
-                horizontalArrangement = Arrangement.SpaceAround
+        // Filtros (Fijo)
+        Row(
+            modifier = Modifier
+                .fillMaxWidth()
+                .padding(vertical = 16.dp),
+            horizontalArrangement = Arrangement.SpaceAround
+        ) {
+
+            //Boton libros todos
+            IconButton(
+                onClick = {
+                    listaMostrada = "todos"
+                    bibliotecaViewModel.filtrar(listaMostrada, searchText)
+                },
+                modifier = Modifier.background(
+                    if (listaMostrada == "todos") Color(0xFF723115).copy(alpha = 0.2f) else Color.Transparent,
+                    shape = CircleShape
+                )
             ) {
+                Icon(
+                    painter = painterResource(id = R.drawable.all_inclusive_24dp_1f1f1f_fill0_wght400_grad0_opsz24),
+                    contentDescription = "todos",
+                    tint = Color(0xFF723115)
 
-                //Boton libros todos
-                IconButton(
-                    onClick = {
-                        listaMostrada = "todos"
-                        bibliotecaViewModel.filtrar(listaMostrada, searchText)
-                    },
-                    modifier = Modifier.background(
-                        if (listaMostrada == "todos") Color(0xFF723115).copy(alpha = 0.2f) else Color.Transparent,
-                        shape = CircleShape
-                    )
-                ) {
-                    Icon(
-                        painter = painterResource(id = R.drawable.all_inclusive_24dp_1f1f1f_fill0_wght400_grad0_opsz24),
-                        contentDescription = "todos",
-                        tint = Color(0xFF723115)
+                )
+            }
 
-                    )
-                }
+            //Boton libros leyendo
+            IconButton(
+                onClick = {
+                    listaMostrada = "Leyendo"
+                    bibliotecaViewModel.filtrar(listaMostrada, searchText)
+                },
+                modifier = Modifier.background(
+                    if (listaMostrada == "Leyendo") Color(0xFF723115).copy(alpha = 0.2f) else Color.Transparent,
+                    shape = CircleShape
+                )
+            ) {
+                Icon(
+                    painter = painterResource(id = R.drawable.book_ribbon_24dp_1f1f1f_fill0_wght400_grad0_opsz24),
+                    contentDescription = "Leyendo",
+                    tint = Color(0xFF723115)
 
-                //Boton libros leyendo
-                IconButton(
-                    onClick = {
-                        listaMostrada = "Leyendo"
-                        bibliotecaViewModel.filtrar(listaMostrada, searchText)
-                    },
-                    modifier = Modifier.background(
-                        if (listaMostrada == "Leyendo") Color(0xFF723115).copy(alpha = 0.2f) else Color.Transparent,
-                        shape = CircleShape
-                    )
-                ) {
-                    Icon(
-                        painter = painterResource(id = R.drawable.book_ribbon_24dp_1f1f1f_fill0_wght400_grad0_opsz24),
-                        contentDescription = "Leyendo",
-                        tint = Color(0xFF723115)
+                )
+            }
 
-                    )
-                }
+            //Boton libros pendientes
+            IconButton(
+                onClick = {
+                    listaMostrada = "Pendientes"
+                    bibliotecaViewModel.filtrar(listaMostrada, searchText)
+                },
+                modifier = Modifier.background(
+                    if (listaMostrada == "Pendientes") Color(0xFF723115).copy(alpha = 0.2f) else Color.Transparent,
+                    shape = CircleShape
+                )
+            ) {
+                Icon(
+                    painter = painterResource(id = R.drawable.book_pendientes),
+                    contentDescription = "Pendientes",
+                    tint = Color(0xFF723115)
+                )
+            }
 
-                //Boton libros pendientes
-                IconButton(
-                    onClick = {
-                        listaMostrada = "Pendientes"
-                        bibliotecaViewModel.filtrar(listaMostrada, searchText)
-                    },
-                    modifier = Modifier.background(
-                        if (listaMostrada == "Pendientes") Color(0xFF723115).copy(alpha = 0.2f) else Color.Transparent,
-                        shape = CircleShape
-                    )
-                ) {
-                    Icon(
-                        painter = painterResource(id = R.drawable.book_pendientes),
-                        contentDescription = "Pendientes",
-                        tint = Color(0xFF723115)
-                    )
-                }
+            //Boton libros leidos
+            IconButton(
+                onClick = {
+                    listaMostrada = "Leidos"
+                    bibliotecaViewModel.filtrar(listaMostrada, searchText)
+                },
+                modifier = Modifier.background(
+                    if (listaMostrada == "Leidos") Color(0xFF723115).copy(alpha = 0.2f) else Color.Transparent,
+                    shape = CircleShape
+                )
+            ) {
+                Icon(
+                    painter = painterResource(id = R.drawable.book_leidos),
+                    contentDescription = "Leídos",
+                    tint = Color(0xFF723115)
 
-                //Boton libros leidos
-                IconButton(
-                    onClick = {
-                        listaMostrada = "Leidos"
-                        bibliotecaViewModel.filtrar(listaMostrada, searchText)
-                    },
-                    modifier = Modifier.background(
-                        if (listaMostrada == "Leidos") Color(0xFF723115).copy(alpha = 0.2f) else Color.Transparent,
-                        shape = CircleShape
-                    )
-                ) {
-                    Icon(
-                        painter = painterResource(id = R.drawable.book_leidos),
-                        contentDescription = "Leídos",
-                        tint = Color(0xFF723115)
+                )
+            }
 
-                    )
-                }
+            //Boton libros favoritos
+            IconButton(
+                onClick = {
+                    listaMostrada = "Favoritos"
+                    bibliotecaViewModel.filtrar(listaMostrada, searchText)
+                },
+                modifier = Modifier.background(
+                    if (listaMostrada == "Favoritos") Color(0xFF723115).copy(alpha = 0.2f) else Color.Transparent,
+                    shape = CircleShape
+                )
+            ) {
+                Icon(
+                    painter = painterResource(id = R.drawable.star_shine_24dp_1f1f1f_fill0_wght400_grad0_opsz24),
+                    contentDescription = "Favoritos",
+                    tint = Color(0xFF723115)
 
-                //Boton libros favoritos
-                IconButton(
-                    onClick = {
-                        listaMostrada = "Favoritos"
-                        bibliotecaViewModel.filtrar(listaMostrada, searchText)
-                    },
-                    modifier = Modifier.background(
-                        if (listaMostrada == "Favoritos") Color(0xFF723115).copy(alpha = 0.2f) else Color.Transparent,
-                        shape = CircleShape
-                    )
-                ) {
-                    Icon(
-                        painter = painterResource(id = R.drawable.star_shine_24dp_1f1f1f_fill0_wght400_grad0_opsz24),
-                        contentDescription = "Favoritos",
-                        tint = Color(0xFF723115)
-
-                    )
-                }
+                )
             }
         }
 
-        // Aquí empieza la lista de libros en la cuadrícula
-        items(librosList) { libro ->
-            BookItem(libro = libro, onClick = {
-                navController.navigate("Detalles")
-                detallesViewModel.selectedBook(libro)
-            })
+        // LazyVerticalGrid para mostrar los libros (Scrollable)
+        LazyVerticalGrid(
+            columns = GridCells.Fixed(3), // 3 columnas
+            modifier = Modifier.weight(1f), // Importante: Ocupa el espacio restante
+            contentPadding = PaddingValues(start = 16.dp, end = 16.dp, bottom = 100.dp),
+            verticalArrangement = Arrangement.spacedBy(8.dp),
+            horizontalArrangement = Arrangement.spacedBy(8.dp)
+        ) {
+            items(librosList) { libro ->
+                BookItem(libro = libro, onClick = {
+                    navController.navigate("Detalles")
+                    detallesViewModel.selectedBook(libro)
+                })
+            }
         }
     }
 }
