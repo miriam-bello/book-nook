@@ -1,5 +1,6 @@
 package com.example.bookjournal.ui.screens
 
+import androidx.compose.foundation.background
 import androidx.compose.foundation.clickable
 import androidx.compose.foundation.layout.Arrangement
 import androidx.compose.foundation.layout.Column
@@ -15,6 +16,7 @@ import androidx.compose.foundation.lazy.grid.GridCells
 import androidx.compose.foundation.lazy.grid.GridItemSpan
 import androidx.compose.foundation.lazy.grid.LazyVerticalGrid
 import androidx.compose.foundation.lazy.grid.items
+import androidx.compose.foundation.shape.CircleShape
 import androidx.compose.foundation.shape.RoundedCornerShape
 import androidx.compose.material.icons.Icons
 import androidx.compose.material.icons.filled.Check
@@ -65,23 +67,18 @@ fun PantallaBiblioteca(
     }
 
     var searchText by remember { mutableStateOf("") }
-
-    var listaMostrada by remember { mutableStateOf("Leyendo") }
-    val librosList = when (listaMostrada) {
-        "Leidos" -> bibliotecaViewModel.leidosList
-        "Pendientes" -> bibliotecaViewModel.pendientesList
-        "Favoritos" -> bibliotecaViewModel.favoritoList
-        else -> bibliotecaViewModel.leyendoList
-    }
+    var listaMostrada by remember { mutableStateOf("todos") }
+    val librosList by remember {bibliotecaViewModel.librosAmostrar}
 
 
     // LazyVerticalGrid para mostrar los libros en una cuadrícula
     LazyVerticalGrid(
         columns = GridCells.Fixed(3), // 3 columnas
-        modifier = Modifier
+        modifier = modifier // Usar el modifier pasado por parámetro
             .fillMaxSize()
             .padding(top = 32.dp),
-        contentPadding = PaddingValues(horizontal = 16.dp),
+        // Agregamos padding inferior (bottom) para que no se corte con la barra de navegación
+        contentPadding = PaddingValues(start = 16.dp, end = 16.dp, bottom = 100.dp),
         verticalArrangement = Arrangement.spacedBy(8.dp), // Espacio vertical entre celdas
         horizontalArrangement = Arrangement.spacedBy(8.dp) // Espacio horizontal entre celdas
     ) {
@@ -89,7 +86,8 @@ fun PantallaBiblioteca(
         item(span = { GridItemSpan(maxLineSpan) }) {
             TextField(
                 value = searchText,
-                onValueChange = { searchText = it },
+                onValueChange = { searchText = it
+                                bibliotecaViewModel.filtrar(listaMostrada, searchText)},
                 label = { Text("Buscar libros en tu biblioteca...") },
                 modifier = Modifier.fillMaxWidth(),
                 colors = TextFieldDefaults.colors(
@@ -119,10 +117,36 @@ fun PantallaBiblioteca(
                 horizontalArrangement = Arrangement.SpaceAround
             ) {
 
+                //Boton libros todos
+                IconButton(
+                    onClick = {
+                        listaMostrada = "todos"
+                        bibliotecaViewModel.filtrar(listaMostrada, searchText)
+                    },
+                    modifier = Modifier.background(
+                        if (listaMostrada == "todos") Color(0xFF723115).copy(alpha = 0.2f) else Color.Transparent,
+                        shape = CircleShape
+                    )
+                ) {
+                    Icon(
+                        painter = painterResource(id = R.drawable.all_inclusive_24dp_1f1f1f_fill0_wght400_grad0_opsz24),
+                        contentDescription = "todos",
+                        tint = Color(0xFF723115)
+
+                    )
+                }
+
                 //Boton libros leyendo
-                IconButton(onClick = {
-                    listaMostrada = "Leyendo"
-                }) {
+                IconButton(
+                    onClick = {
+                        listaMostrada = "Leyendo"
+                        bibliotecaViewModel.filtrar(listaMostrada, searchText)
+                    },
+                    modifier = Modifier.background(
+                        if (listaMostrada == "Leyendo") Color(0xFF723115).copy(alpha = 0.2f) else Color.Transparent,
+                        shape = CircleShape
+                    )
+                ) {
                     Icon(
                         painter = painterResource(id = R.drawable.book_ribbon_24dp_1f1f1f_fill0_wght400_grad0_opsz24),
                         contentDescription = "Leyendo",
@@ -131,11 +155,17 @@ fun PantallaBiblioteca(
                     )
                 }
 
-
                 //Boton libros pendientes
-                IconButton(onClick = {
-                    listaMostrada = "Pendientes"
-                }) {
+                IconButton(
+                    onClick = {
+                        listaMostrada = "Pendientes"
+                        bibliotecaViewModel.filtrar(listaMostrada, searchText)
+                    },
+                    modifier = Modifier.background(
+                        if (listaMostrada == "Pendientes") Color(0xFF723115).copy(alpha = 0.2f) else Color.Transparent,
+                        shape = CircleShape
+                    )
+                ) {
                     Icon(
                         painter = painterResource(id = R.drawable.book_pendientes),
                         contentDescription = "Pendientes",
@@ -144,9 +174,16 @@ fun PantallaBiblioteca(
                 }
 
                 //Boton libros leidos
-                IconButton(onClick = {
-                    listaMostrada = "Leidos"
-                }) {
+                IconButton(
+                    onClick = {
+                        listaMostrada = "Leidos"
+                        bibliotecaViewModel.filtrar(listaMostrada, searchText)
+                    },
+                    modifier = Modifier.background(
+                        if (listaMostrada == "Leidos") Color(0xFF723115).copy(alpha = 0.2f) else Color.Transparent,
+                        shape = CircleShape
+                    )
+                ) {
                     Icon(
                         painter = painterResource(id = R.drawable.book_leidos),
                         contentDescription = "Leídos",
@@ -156,9 +193,16 @@ fun PantallaBiblioteca(
                 }
 
                 //Boton libros favoritos
-                IconButton(onClick = {
-                    listaMostrada = "Favoritos"
-                }) {
+                IconButton(
+                    onClick = {
+                        listaMostrada = "Favoritos"
+                        bibliotecaViewModel.filtrar(listaMostrada, searchText)
+                    },
+                    modifier = Modifier.background(
+                        if (listaMostrada == "Favoritos") Color(0xFF723115).copy(alpha = 0.2f) else Color.Transparent,
+                        shape = CircleShape
+                    )
+                ) {
                     Icon(
                         painter = painterResource(id = R.drawable.star_shine_24dp_1f1f1f_fill0_wght400_grad0_opsz24),
                         contentDescription = "Favoritos",

@@ -19,9 +19,13 @@ interface GoogleBooksApiService {
     @GET("volumes")
     suspend fun searchBooks(
         @Query("q") query: String,
-        @Query("orderBy") orderBy: String
+        @Query("orderBy") orderBy: String,
+        @Query("startIndex") startIndex: Int = 0,
+        @Query("maxResults") maxResults: Int = 20
     ): BooksApiResponse
 }
+
+
 
 // Objeto singleton para acceder al servicio de la API
 object BooksApi {

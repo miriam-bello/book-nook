@@ -1,14 +1,14 @@
 package com.example.bookjournal.ui.screens
 
+import androidx.compose.foundation.background
 import androidx.compose.foundation.layout.*
 import androidx.compose.foundation.lazy.LazyColumn
-import androidx.compose.foundation.lazy.grid.GridItemSpan
 import androidx.compose.foundation.lazy.items
+import androidx.compose.foundation.lazy.rememberLazyListState
+import androidx.compose.foundation.shape.CircleShape
 import androidx.compose.foundation.shape.RoundedCornerShape
 import androidx.compose.material.icons.Icons
-import androidx.compose.material.icons.filled.Check
 import androidx.compose.material.icons.filled.Info
-import androidx.compose.material.icons.filled.Menu
 import androidx.compose.material.icons.filled.Warning
 import androidx.compose.material3.*
 import androidx.compose.runtime.*
@@ -35,9 +35,14 @@ fun PantallaBusqueda(
     modifier: Modifier,
     navController: NavHostController,
     busquedaViewModel: BusquedaViewModel,
-    detallesViewModel: DetallesViewModel// Inyecta el ViewModel){}
+    detallesViewModel: DetallesViewModel
 ) {
     var searchText by remember { mutableStateOf("") }
+    var activeCategory by remember { mutableStateOf("") }
+    
+    // Estado para el LazyColumn
+    val listState = rememberLazyListState()
+
     val bookList = busquedaViewModel.bookList
     val isLoading = busquedaViewModel.isLoading
 
@@ -47,9 +52,26 @@ fun PantallaBusqueda(
             busquedaViewModel.loadNewReleases()
         }
     }
+    
+    // Detectar final del scroll para cargar más
+    // Se llama cada vez que cambie el layout o el scroll
+    val reachedBottom: Boolean by remember {
+        derivedStateOf {
+            val lastVisibleItem = listState.layoutInfo.visibleItemsInfo.lastOrNull()
+            // Si el último item visible es el último de la lista total
+            lastVisibleItem?.index != 0 && lastVisibleItem?.index == listState.layoutInfo.totalItemsCount - 1
+        }
+    }
+
+    // Efecto para cargar más cuando llegamos al fondo
+    LaunchedEffect(reachedBottom) {
+        if (reachedBottom) {
+            busquedaViewModel.loadNextItems()
+        }
+    }
 
     Column(
-        modifier = Modifier
+        modifier = modifier
             .fillMaxSize()
             .padding(top = 32.dp, start = 16.dp, end = 16.dp)
     ) {
@@ -57,8 +79,9 @@ fun PantallaBusqueda(
             value = searchText,
             onValueChange = {
                 searchText = it
+                activeCategory = "" // Resetea la categoría visual al escribir
                 // Llama al ViewModel para buscar
-                busquedaViewModel.onSearchTextChanged(searchText)
+                busquedaViewModel.buscarEnGoogle(searchText)
 
             },
             label = { Text("Buscar libros...") },
@@ -88,42 +111,92 @@ fun PantallaBusqueda(
             horizontalArrangement = Arrangement.SpaceAround
         ) {
 
-            IconButton(onClick = {}) {
+            //Filtro fantasia
+            IconButton(
+                onClick = {
+                    busquedaViewModel.buscarEnGoogle("subject:fantasy")
+                    activeCategory = "fantasy"
+                },
+                modifier = Modifier.background(
+                    if (activeCategory == "fantasy") Color(0xFF723115).copy(alpha = 0.2f) else Color.Transparent,
+                    shape = CircleShape
+                )
+            ) {
                 Icon(
-                    painter = painterResource(id = R.drawable.bookmark_24dp_1f1f1f_fill0_wght400_grad0_opsz24_1_),
-                    contentDescription = "Leyendo",
+                    painter = painterResource(id = R.drawable.swords_24dp_1f1f1f_fill0_wght400_grad0_opsz24),
+                    contentDescription = "Fantasía",
                     tint = Color(0xFF723115)
                 )
             }
 
-            IconButton(onClick = {}) {
+            //Filtro romance
+            IconButton(
+                onClick = {
+                    busquedaViewModel.buscarEnGoogle("subject:romance")
+                    activeCategory = "romance"
+                },
+                modifier = Modifier.background(
+                    if (activeCategory == "romance") Color(0xFF723115).copy(alpha = 0.2f) else Color.Transparent,
+                    shape = CircleShape
+                )
+            ) {
                 Icon(
-                    painter = painterResource(id = R.drawable.bookmark_24dp_1f1f1f_fill0_wght400_grad0_opsz24_1_),
-                    contentDescription = "Pendientes",
+                    painter = painterResource(id = R.drawable.partner_heart_24dp_1f1f1f_fill0_wght400_grad0_opsz24),
+                    contentDescription = "Romance",
                     tint = Color(0xFF723115)
                 )
             }
 
-            IconButton(onClick = {}) {
+            //Filtro misterio
+            IconButton(
+                onClick = {
+                    busquedaViewModel.buscarEnGoogle("subject:mystery")
+                    activeCategory = "mystery"
+                },
+                modifier = Modifier.background(
+                    if (activeCategory == "mystery") Color(0xFF723115).copy(alpha = 0.2f) else Color.Transparent,
+                    shape = CircleShape
+                )
+            ) {
                 Icon(
-                    painter = painterResource(id = R.drawable.bookmark_24dp_1f1f1f_fill0_wght400_grad0_opsz24_1_),
-                    contentDescription = "Leídos",
+                    painter = painterResource(id = R.drawable.mystery_24dp_1f1f1f_fill0_wght400_grad0_opsz24),
+                    contentDescription = "Misterio",
                     tint = Color(0xFF723115)
                 )
             }
 
-            IconButton(onClick = {}) {
+            //Filtro ciencia ficcion
+            IconButton(
+                onClick = {
+                    busquedaViewModel.buscarEnGoogle("subject:science fiction")
+                    activeCategory = "scifi"
+                },
+                modifier = Modifier.background(
+                    if (activeCategory == "scifi") Color(0xFF723115).copy(alpha = 0.2f) else Color.Transparent,
+                    shape = CircleShape
+                )
+            ) {
                 Icon(
-                    painter = painterResource(id = R.drawable.bookmark_24dp_1f1f1f_fill0_wght400_grad0_opsz24_1_),
-                    contentDescription = "Leídos",
+                    painter = painterResource(id = R.drawable.science_24dp_1f1f1f_fill0_wght400_grad0_opsz24),
+                    contentDescription = "Ciencia Ficción",
                     tint = Color(0xFF723115)
                 )
             }
 
-            IconButton(onClick = {}) {
+            //terror
+            IconButton(
+                onClick = {
+                    busquedaViewModel.buscarEnGoogle("subject:horror")
+                    activeCategory = "horror"
+                },
+                modifier = Modifier.background(
+                    if (activeCategory == "horror") Color(0xFF723115).copy(alpha = 0.2f) else Color.Transparent,
+                    shape = CircleShape
+                )
+            ) {
                 Icon(
-                    painter = painterResource(id = R.drawable.bookmark_24dp_1f1f1f_fill0_wght400_grad0_opsz24_1_),
-                    contentDescription = "Leídos",
+                    painter = painterResource(id = R.drawable.skull_24dp_1f1f1f_fill0_wght400_grad0_opsz24),
+                    contentDescription = "Terror",
                     tint = Color(0xFF723115)
                 )
             }
@@ -133,39 +206,26 @@ fun PantallaBusqueda(
 
         val noResultsFound = busquedaViewModel.noResultsFound
         val isError = busquedaViewModel.isError
-        if (isLoading) {
-            // Muestra un indicador de carga mientras se buscan los libros
-            Box(modifier = Modifier.fillMaxWidth(), contentAlignment = Alignment.Center) {
-                CircularProgressIndicator()
-            }
-
-        }else if (isError) {
-            // 2. ERROR DE CONEXIÓN (NUEVO BLOQUE)
+        
+        // Manejo de estados principales
+        if (isError && bookList.isEmpty()) {
+             // Error y no tenemos nada que mostrar
             Column(
                 modifier = Modifier.fillMaxSize(),
                 horizontalAlignment = Alignment.CenterHorizontally,
                 verticalArrangement = Arrangement.Center
             ) {
                 Icon(
-                    imageVector = Icons.Default.Warning, // Icono de alerta
+                    imageVector = Icons.Default.Warning, 
                     contentDescription = "Error de conexión",
-                    tint = MaterialTheme.colorScheme.error, // Color rojo/error
+                    tint = MaterialTheme.colorScheme.error,
                     modifier = Modifier.size(50.dp)
                 )
                 Spacer(modifier = Modifier.height(16.dp))
-                Text(
-                    text = "Error de conexión",
-                    style = MaterialTheme.typography.titleMedium,
-                    color = MaterialTheme.colorScheme.onBackground
-                )
-                Text(
-                    text = "Comprueba tu internet e inténtalo de nuevo.",
-                    style = MaterialTheme.typography.bodyMedium,
-                    color = Color.Gray
-                )
+                Text("Error de conexión")
             }
-    }else if (noResultsFound) {
-            // OPCIÓN B: No hay resultados
+        } else if (noResultsFound) {
+             // Sin resultados
             Column(
                 modifier = Modifier.fillMaxSize(),
                 horizontalAlignment = Alignment.CenterHorizontally,
@@ -178,16 +238,15 @@ fun PantallaBusqueda(
                     modifier = Modifier.size(50.dp)
                 )
                 Spacer(modifier = Modifier.height(16.dp))
-                Text(
-                    text = "No se encontraron libros",
-                    style = MaterialTheme.typography.titleMedium,
-                    color = Color.Gray
-                )
+                Text("No se encontraron libros", color = Color.Gray)
             }
-        }
-        else {
-            // Muestra la lista de libros encontrados
-            LazyColumn(verticalArrangement = Arrangement.spacedBy(8.dp)) {
+        } else {
+            // Lista de libros con carga infinita
+            LazyColumn(
+                state = listState, // Asignamos el estado
+                verticalArrangement = Arrangement.spacedBy(8.dp),
+                contentPadding = PaddingValues(bottom = 100.dp)
+            ) {
                 items(bookList) { libro ->
                     LibroItem(libro = libro, onClick = {
                         navController.navigate("Detalles")
@@ -199,6 +258,20 @@ fun PantallaBusqueda(
                         )
                         searchText = ""
                     })
+                }
+                
+                // Item de carga al final de la lista
+                if (isLoading) {
+                    item {
+                         Box(
+                            modifier = Modifier
+                                .fillMaxWidth()
+                                .padding(16.dp),
+                            contentAlignment = Alignment.Center
+                        ) {
+                            CircularProgressIndicator()
+                        }
+                    }
                 }
             }
         }
