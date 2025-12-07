@@ -39,7 +39,29 @@ fun PantallaBusqueda(
 ) {
     var searchText by remember { mutableStateOf("") }
     var activeCategory by remember { mutableStateOf("") }
-    
+
+    val lastClickTimeRef = remember { mutableLongStateOf(0L) }
+    val debounceTime = 500L // Medio segundo
+
+// Envolvemos la lógica en una lambda recordada
+    val onCategoryClick = remember {
+        { query: String, categoryName: String ->
+            val currentTime = System.currentTimeMillis()
+
+            // Leemos el valor actual del Ref
+            val lastTime = lastClickTimeRef.longValue
+
+            // Si ha pasado suficiente tiempo...
+            if (currentTime - lastTime > debounceTime) {
+                // Actualizamos el tiempo INMEDIATAMENTE
+                lastClickTimeRef.longValue = currentTime
+
+                // Ejecutamos la lógica
+                activeCategory = categoryName
+                busquedaViewModel.buscarEnGoogle(query)
+            }
+        }
+    }
     // Estado para el LazyColumn
     val listState = rememberLazyListState()
 
@@ -114,8 +136,7 @@ fun PantallaBusqueda(
             //Filtro fantasia
             IconButton(
                 onClick = {
-                    busquedaViewModel.buscarEnGoogle("subject:fantasy")
-                    activeCategory = "fantasy"
+                    onCategoryClick("subject:fantasy", "fantasy")
                 },
                 modifier = Modifier.background(
                     if (activeCategory == "fantasy") Color(0xFF723115).copy(alpha = 0.2f) else Color.Transparent,
@@ -132,8 +153,7 @@ fun PantallaBusqueda(
             //Filtro romance
             IconButton(
                 onClick = {
-                    busquedaViewModel.buscarEnGoogle("subject:romance")
-                    activeCategory = "romance"
+                    onCategoryClick("subject:romance", "romance")
                 },
                 modifier = Modifier.background(
                     if (activeCategory == "romance") Color(0xFF723115).copy(alpha = 0.2f) else Color.Transparent,
@@ -150,8 +170,7 @@ fun PantallaBusqueda(
             //Filtro misterio
             IconButton(
                 onClick = {
-                    busquedaViewModel.buscarEnGoogle("subject:mystery")
-                    activeCategory = "mystery"
+                    onCategoryClick("subject:mystery", "mystery")
                 },
                 modifier = Modifier.background(
                     if (activeCategory == "mystery") Color(0xFF723115).copy(alpha = 0.2f) else Color.Transparent,
@@ -168,8 +187,7 @@ fun PantallaBusqueda(
             //Filtro ciencia ficcion
             IconButton(
                 onClick = {
-                    busquedaViewModel.buscarEnGoogle("subject:science fiction")
-                    activeCategory = "scifi"
+                    onCategoryClick("subject:science fiction", "scifi")
                 },
                 modifier = Modifier.background(
                     if (activeCategory == "scifi") Color(0xFF723115).copy(alpha = 0.2f) else Color.Transparent,
@@ -186,8 +204,7 @@ fun PantallaBusqueda(
             //terror
             IconButton(
                 onClick = {
-                    busquedaViewModel.buscarEnGoogle("subject:horror")
-                    activeCategory = "horror"
+                    onCategoryClick("subject:horror", "horror")
                 },
                 modifier = Modifier.background(
                     if (activeCategory == "horror") Color(0xFF723115).copy(alpha = 0.2f) else Color.Transparent,
