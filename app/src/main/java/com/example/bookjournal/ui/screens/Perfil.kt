@@ -96,7 +96,8 @@ fun PantallaPerfil(
                     contentPadding = PaddingValues(horizontal = 0.1.dp),
                     horizontalArrangement = Arrangement.spacedBy(1.dp)
                 ) {
-                    items(librosFavorito) { libro ->
+                    // Usamos .take(10) para limitar la lista a los primeros 10 elementos
+                    items(librosFavorito.take(10)) { libro ->
                         LibroFavoritoItem(
                             libro = libro,
                             onClick = {
